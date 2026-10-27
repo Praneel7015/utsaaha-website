@@ -1,0 +1,227 @@
+"""Generate Utsaha's decorative SVG artwork: mandalas, background tiles,
+logo mark and placeholder photos.
+
+Drawn in code so every piece stays crisp, tiny and easy to recolour.
+Run from the project root:  python3 tools/make_art.py
+"""
+
+from html import escape
+from math import cos, pi, sin
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+IMG = ROOT / "assets" / "img"
+
+MAROON = "#7A1631"
+MAROON_DARK = "#4E0B1F"
+MAGENTA = "#B0186A"
+GOLD = "#D4A24C"
+ROSE = "#F3C6D9"
+IVORY = "#FDF7F0"
+
+
+def pt(c, r, a):
+    return f"{c + cos(a) * r:.1f} {c + sin(a) * r:.1f}"
+
+
+def petals(c, inner, outer, count, offset=0.0, round_tip=False, width=1.0):
+    """A ring of petals between two radii; pointed by default, rounded on request."""
+    d = []
+    w = pi / count * width
+    for i in range(count):
+        a = i / count * 2 * pi + offset
+        if round_tip:
+            mid = inner + (outer - inner) * 0.55
+            d.append(
+                f"M{pt(c, inner, a - w)} C{pt(c, mid, a - w * 1.1)} {pt(c, outer, a - w * 0.55)} {pt(c, outer, a)} "
+                f"C{pt(c, outer, a + w * 0.55)} {pt(c, mid, a + w * 1.1)} {pt(c, inner, a + w)}"
+            )
+        else:
+            d.append(f"M{pt(c, inner, a - w)} Q{pt(c, outer * 1.04, a)} {pt(c, inner, a + w)}")
+    return f'<path d="{" ".join(d)}"/>'
+
+
+def spokes(c, inner, outer, count, offset=0.0):
+    d = " ".join(
+        f"M{pt(c, inner, i / count * 2 * pi + offset)} L{pt(c, outer, i / count * 2 * pi + offset)}" for i in range(count)
+    )
+    return f'<path d="{d}"/>'
+
+
+def scallops(c, r, count):
+    """Outward half-circle bumps around a circle, like a temple-cloth border."""
+    chord = 2 * r * sin(pi / count)
+    rr = chord / 2
+    d = [f"M{pt(c, r, 0)}"]
+    for i in range(1, count + 1):
+        d.append(f"A{rr:.1f} {rr:.1f} 0 0 0 {pt(c, r, i / count * 2 * pi)}")
+    return f'<path d="{" ".join(d)}"/>'
+
+
+def dots(c, r, count, size, offset=0.0):
+    return "".join(
+        f'<circle cx="{c + cos(i / count * 2 * pi + offset) * r:.1f}" cy="{c + sin(i / count * 2 * pi + offset) * r:.1f}" r="{size}" fill="currentColor" stroke="none"/>'
+        for i in range(count)
+    )
+
+
+def ring(c, r, extra=""):
+    return f'<circle cx="{c}" cy="{c}" r="{r}"{extra}/>'
+
+
+def mandala_body(c=200):
+    """The full lotus mandala on a 400×400 canvas."""
+    return "".join(
+        [
+            ring(c, 197),
+            ring(c, 191, ' stroke-dasharray="0.1 5.5" stroke-linecap="round" stroke-width="2"'),
+            scallops(c, 178, 48),
+            ring(c, 178),
+            petals(c, 128, 174, 24, round_tip=True, width=0.8),
+            petals(c, 128, 160, 24, offset=pi / 24, width=0.6),
+            dots(c, 166, 24, 1.6, offset=pi / 24),
+            ring(c, 128),
+            ring(c, 121, ' stroke-dasharray="2 5"'),
+            petals(c, 80, 118, 16, round_tip=True, width=0.85),
+            petals(c, 80, 106, 16, offset=pi / 16, width=0.55),
+            spokes(c, 80, 96, 32, offset=pi / 32),
+            ring(c, 80),
+            dots(c, 73, 32, 1.3),
+            ring(c, 66),
+            petals(c, 38, 64, 12, round_tip=True),
+            petals(c, 38, 56, 12, offset=pi / 12, width=0.5),
+            ring(c, 38),
+            petals(c, 14, 36, 8, round_tip=True),
+            ring(c, 12),
+            f'<circle cx="{c}" cy="{c}" r="4" fill="currentColor" stroke="none"/>',
+        ]
+    )
+
+
+def mandala_svg(color, stroke=0.9):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" '
+        f'stroke="{color}" stroke-width="{stroke}" color="{color}">{mandala_body()}</svg>\n'
+    )
+
+
+def tile_svg(color, opacity):
+    """A 120px repeating tile: one small rosette in the middle, quarters at the corners."""
+    def rosette(cx, cy):
+        g = "".join(
+            [
+                petals(0, 5, 20, 8, round_tip=True),
+                petals(0, 5, 15, 8, offset=pi / 8, width=0.5),
+                ring(0, 5),
+                '<circle r="1.6" fill="currentColor" stroke="none"/>',
+            ]
+        )
+        return f'<g transform="translate({cx} {cy})">{g}</g>'
+
+    corners = "".join(rosette(x, y) for x in (0, 120) for y in (0, 120))
+    diamond = "".join(
+        f'<path d="M{x} {y - 6} L{x + 4} {y} L{x} {y + 6} L{x - 4} {y} Z" fill="currentColor" fill-opacity="0.35"/>'
+        for x, y in ((60, 0), (0, 60), (120, 60), (60, 120))
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" '
+        f'stroke="{color}" stroke-width="1" color="{color}" opacity="{opacity}">'
+        f"{rosette(60, 60)}{corners}{diamond}</svg>\n"
+    )
+
+
+def logo_mark_svg():
+    """Small solid mandala used beside the wordmark and as the favicon."""
+    c = 32
+    outer = petals(c, 14, 30, 8, round_tip=True)
+    inner = petals(c, 9, 22, 8, offset=pi / 8, round_tip=True, width=0.8)
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        f'<g fill="{MAROON}" stroke="none">{outer}</g>'
+        f'<g fill="{MAGENTA}" stroke="{IVORY}" stroke-width="1">{inner}</g>'
+        f'<circle cx="{c}" cy="{c}" r="9" fill="{IVORY}"/>'
+        f'<circle cx="{c}" cy="{c}" r="5.5" fill="{GOLD}"/>'
+        "</svg>\n"
+    )
+
+
+def placeholder_svg(label, w, h, tone):
+    """A clearly-marked stand-in photo: brand gradient, faint mandala, label."""
+    a, b = tone
+    label = escape(label)
+    size = min(w, h) * 1.15
+    scale = size / 400
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label} (placeholder)">'
+        f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
+        f'<rect width="{w}" height="{h}" fill="url(#g)"/>'
+        f'<g transform="translate({(w - size) / 2:.0f} {(h - size) / 2:.0f}) scale({scale:.3f})" fill="none" stroke="{ROSE}" '
+        f'stroke-width="1.1" color="{ROSE}" opacity="0.35">{mandala_body()}</g>'
+        f'<g font-family="Georgia, serif" text-anchor="middle" fill="{IVORY}">'
+        f'<text x="{w / 2}" y="{h - 72}" font-size="{w * 0.052:.0f}">{label}</text>'
+        f'<text x="{w / 2}" y="{h - 38}" font-size="{w * 0.026:.0f}" letter-spacing="3" opacity="0.75">PHOTO COMING SOON</text>'
+        "</g></svg>\n"
+    )
+
+
+def og_svg():
+    """1200×630 social-share card; rendered to PNG by tools/make_icons.sh."""
+    w, h = 1200, 630
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+        f'<defs><radialGradient id="glow" cx="0.85" cy="0.1" r="0.8"><stop offset="0" stop-color="{MAGENTA}" stop-opacity="0.55"/>'
+        f'<stop offset="1" stop-color="{MAROON_DARK}" stop-opacity="0"/></radialGradient></defs>'
+        f'<rect width="{w}" height="{h}" fill="{MAROON_DARK}"/><rect width="{w}" height="{h}" fill="url(#glow)"/>'
+        f'<g transform="translate(700 -40) scale(1.75)" fill="none" stroke="{GOLD}" stroke-width="0.9" color="{GOLD}" opacity="0.35">{mandala_body()}</g>'
+        f'<text x="90" y="300" font-family="Samarkan" font-size="150" fill="{IVORY}">Utsaha</text>'
+        f'<text x="94" y="380" font-family="Georgia, serif" font-size="40" fill="{ROSE}">Handmade with heart. Bought with purpose.</text>'
+        f'<text x="94" y="450" font-family="Georgia, serif" font-size="28" fill="{IVORY}" opacity="0.8">Every purchase helps a child go to school.</text>'
+        "</svg>\n"
+    )
+
+
+PLACEHOLDERS = {
+    # name: (label, width, height, gradient)
+    "hero": ("Utsaha artisans at work", 800, 1000, (MAROON, MAGENTA)),
+    "lifestyle": ("Utsaha Lifestyle", 800, 1000, (MAGENTA, MAROON)),
+    "good-food-lab": ("Utsaha Good Food Lab", 800, 1000, (MAROON, "#A3502A")),
+    "women": ("Women's kurtis", 800, 1000, (MAGENTA, MAROON)),
+    "men": ("Men's kurtas", 800, 1000, (MAROON, MAROON_DARK)),
+    "kids": ("Kids' frocks & kurtas", 800, 1000, ("#C2437F", MAROON)),
+    "artisans": ("Our women artisans", 1200, 800, (MAROON, MAGENTA)),
+    "children": ("Children we support", 1200, 800, (MAGENTA, MAROON_DARK)),
+    "makers": ("Home makers", 1200, 800, (MAROON, "#A3502A")),
+    "exhibition": ("Utsaha exhibition", 1200, 800, (MAROON_DARK, MAGENTA)),
+    "chutney-pudi": ("Chutney pudi", 800, 800, ("#A3502A", MAROON)),
+    "papad": ("Papad", 800, 800, (MAROON, "#A3502A")),
+    "crafts": ("Handmade crafts", 800, 800, (MAGENTA, "#A3502A")),
+    "kurti": ("Kurti", 800, 800, (MAGENTA, MAROON)),
+    "kurta": ("Kurta", 800, 800, (MAROON, MAROON_DARK)),
+    "frock": ("Frock", 800, 800, ("#C2437F", MAROON)),
+    "kids-kurta": ("Kids' kurta", 800, 800, (MAROON, "#C2437F")),
+    "art": ("Handmade art", 800, 800, (MAROON_DARK, MAGENTA)),
+}
+
+
+def main():
+    files = {
+        IMG / "mandala-maroon.svg": mandala_svg(MAROON),
+        IMG / "mandala-magenta.svg": mandala_svg(MAGENTA),
+        IMG / "mandala-gold.svg": mandala_svg(GOLD),
+        IMG / "mandala-rose.svg": mandala_svg(ROSE),
+        IMG / "tile-light.svg": tile_svg(MAROON, 0.045),
+        IMG / "tile-dark.svg": tile_svg(GOLD, 0.09),
+        IMG / "logo-mark.svg": logo_mark_svg(),
+        ROOT / "favicon.svg": logo_mark_svg(),
+        ROOT / "tools" / "og-image.svg": og_svg(),
+    }
+    for name, (label, w, h, tone) in PLACEHOLDERS.items():
+        files[IMG / "placeholders" / f"{name}.svg"] = placeholder_svg(label, w, h, tone)
+
+    for path, svg in files.items():
+        path.write_text(svg, encoding="utf-8")
+        print(f"{path.relative_to(ROOT)}  {len(svg) / 1024:.1f} KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+{
+  "name": "Utsaha",
+  "short_name": "Utsaha",
+  "description": "Handmade ethnic wear and home-made food. Every purchase helps a child go to school.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf7f0",
+  "theme_color": "#7a1631",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
