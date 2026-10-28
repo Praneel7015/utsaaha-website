@@ -2,7 +2,7 @@
   // PLACEHOLDER contact details: replace once the client confirms them.
   // Also update contact.html and the JSON-LD in index.html.
   const CONTACT = {
-    email: "hello@utsaha.example",
+    email: "hello@utsaaha.example",
     phone: "+91 90000 00000",
     phoneHref: "+919000000000",
     whatsapp: "919000000000",
@@ -14,22 +14,22 @@
   <div class="container">
     <div class="ft-grid">
       <div class="ft-brand">
-        <a class="logo" href="index.html" aria-label="Utsaha home">
+        <a class="logo" href="index.html" aria-label="Utsaaha Lifestyle home">
           <img class="logo-image" src="assets/img/logo-mark.svg" alt="" width="40" height="40" loading="lazy" />
-          <span class="logo-text">Utsaha</span>
+          <span class="logo-words"><span class="logo-text">Utsaaha</span><span class="logo-sub">Lifestyle</span></span>
         </a>
-        <p>Handmade ethnic wear and home-made goodness, made by women and small-town makers. Every purchase helps a child go to school.</p>
+        <p>Everyday ethnic wear in sustainable cotton and heritage prints, stitched by women we trained, and handmade treasures from women artisans at home. Every purchase helps two children learn.</p>
         <div class="ft-socials">
-          <a class="soc-btn" href="#" aria-label="Utsaha on Instagram">
+          <a class="soc-btn" href="#" aria-label="Utsaaha on Instagram">
             <img src="assets/img/icons/instagram-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
-          <a class="soc-btn" href="#" aria-label="Utsaha on Facebook">
+          <a class="soc-btn" href="#" aria-label="Utsaaha on Facebook">
             <img src="assets/img/icons/facebook-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
-          <a class="soc-btn" href="#" aria-label="Utsaha on YouTube">
+          <a class="soc-btn" href="#" aria-label="Utsaaha on YouTube">
             <img src="assets/img/icons/youtube-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
-          <a class="soc-btn" href="https://wa.me/${CONTACT.whatsapp}" aria-label="Chat with Utsaha on WhatsApp" target="_blank" rel="noopener noreferrer">
+          <a class="soc-btn" href="https://wa.me/${CONTACT.whatsapp}" aria-label="Chat with Utsaaha on WhatsApp" target="_blank" rel="noopener noreferrer">
             <img src="assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
         </div>
@@ -39,6 +39,7 @@
         <h2>Explore</h2>
         <ul class="ft-links">
           <li><a href="index.html">Home</a></li>
+          <li><a href="artisans.html">Our Artisans</a></li>
           <li><a href="our-cause.html">Our Cause</a></li>
           <li><a href="exhibitions.html">Exhibitions</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -48,10 +49,11 @@
       <div class="ft-col">
         <h2>Shop</h2>
         <ul class="ft-links">
-          <li><a href="lifestyle.html#collections">Women's Kurtis</a></li>
-          <li><a href="lifestyle.html#collections">Men's Kurtas</a></li>
-          <li><a href="lifestyle.html#collections">Kids' Wear</a></li>
-          <li><a href="good-food-lab.html#products">Good Food Lab</a></li>
+          <li><a href="collections.html#range">Women's Kurtis</a></li>
+          <li><a href="collections.html#range">Men's Kurtas</a></li>
+          <li><a href="collections.html#range">Kids' Wear</a></li>
+          <li><a href="collections.html#range">Pet Jackets</a></li>
+          <li><a href="artisans.html#crafts">Artisan Pieces</a></li>
         </ul>
       </div>
 
@@ -67,8 +69,9 @@
     </div>
 
     <div class="ft-bottom">
-      <p>&copy; <span data-year>2026</span> Utsaha. All rights reserved.</p>
-      <p>Part of the Sanmargaha family.</p>
+      <p>&copy; <span data-year>2026</span> Utsaaha Lifestyle. All rights reserved.</p>
+      <p>A part of Sankalp.</p>
+      <p class="ft-credit">Made by <a href="https://praneel.sindhole.com/contact" target="_blank" rel="noopener noreferrer">Praneel S</a></p>
     </div>
   </div>
 </footer>

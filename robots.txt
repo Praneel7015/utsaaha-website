@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://utsaha.example/sitemap.xml
+Sitemap: https://utsaaha.example/sitemap.xml

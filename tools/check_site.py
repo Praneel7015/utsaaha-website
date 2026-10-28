@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(p for p in ROOT.glob("*.html"))
-PLACEHOLDER_MARKERS = ["utsaha.example", "90000 00000", "9000000000", "placeholders/"]
+PLACEHOLDER_MARKERS = ["utsaaha.example", "90000 00000", "9000000000", "placeholders/"]
 
 
 class Page(HTMLParser):
@@ -177,6 +177,11 @@ def main():
             ET.parse(svg)
         except ET.ParseError as exc:
             errors.append(f"{svg.relative_to(ROOT)}: invalid SVG ({exc})")
+
+    # Every site carries the developer credit in its footer.
+    footer_js = ROOT / "assets" / "js" / "footer.js"
+    if footer_js.exists() and "praneel.sindhole.com" not in footer_js.read_text(encoding="utf-8"):
+        errors.append("footer.js: missing the 'Made by Praneel S' credit")
 
     # Every indexable page should be in the sitemap.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")

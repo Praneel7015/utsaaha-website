@@ -390,7 +390,9 @@ section {
   z-index: 0;
   width: clamp(380px, 48vw, 640px);
   aspect-ratio: 1;
-  background: url("../img/mandala-maroon.svg") center / contain no-repeat;
+  background-color: var(--maroon);
+  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
   opacity: 0.07;
   pointer-events: none;
 }
@@ -450,7 +452,7 @@ section {
 
 .band-dark.deco-r::before,
 .band-dark.deco-l::before {
-  background-image: url("../img/mandala-gold.svg");
+  background-color: var(--gold);
   opacity: 0.14;
 }
 
@@ -462,17 +464,27 @@ section {
   border-block: 1px solid var(--border);
 }
 
-/* Slowly turning mandala; rotate the wrapper so the GPU handles it. */
+/*
+ * Slowly turning mandala. The artwork is a single-colour SVG used as a mask,
+ * so one file serves every colour: set --wheel-ink to recolour it.
+ * Mandalas: CC0 artwork from FreeSVG/OpenClipart (see assets/img/CREDITS.md).
+ */
 .wheel {
   position: absolute;
   aspect-ratio: 1;
   pointer-events: none;
+  background-color: var(--wheel-ink, var(--magenta));
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
   animation: orbit 160s linear infinite;
 }
 
-.wheel img {
-  width: 100%;
-  height: 100%;
+.band-dark .wheel {
+  --wheel-ink: var(--gold);
+}
+
+.page-hero .wheel.left {
+  --wheel-ink: var(--rose);
 }
 
 @keyframes orbit {
@@ -539,12 +551,34 @@ nav {
   height: 40px;
 }
 
+.logo-words {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
 .logo-text {
   font-family: "Samarkhan", "Samarkan", "Cormorant Garamond", serif;
   font-size: 1.85rem;
+  line-height: 1;
   letter-spacing: 0.01em;
   color: var(--maroon);
   padding-top: 4px;
+}
+
+/* Small vertical label under the wordmark ("Lifestyle"), so the sister sites read apart. */
+.logo-sub {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--magenta-dark);
+  padding-left: 2px;
+}
+
+.ft-brand .logo-sub {
+  color: var(--gold);
 }
 
 .nav-links {
@@ -676,7 +710,9 @@ nav {
   bottom: -260px;
   width: 560px;
   aspect-ratio: 1;
-  background: url("../img/mandala-maroon.svg") center / contain no-repeat;
+  background-color: var(--maroon);
+  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
   opacity: 0.06;
   pointer-events: none;
 }
@@ -756,32 +792,37 @@ nav {
   outline: 1px solid var(--border);
 }
 
+/* Sits under the arch, never over the photo. */
 .hero-badge {
-  position: absolute;
-  left: 0;
-  bottom: 10%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 250px;
-  padding: 14px 18px;
-  border-radius: var(--radius);
+  position: relative;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 999px;
   background: #fff;
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border);
 }
 
+.hero-badge > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .hero-badge strong {
-  display: block;
+  flex: none;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.9rem;
+  font-size: 1.75rem;
   line-height: 1;
+  white-space: nowrap;
   color: var(--magenta);
 }
 
 .hero-badge span {
-  font-size: 0.78rem;
-  line-height: 1.4;
+  max-width: 210px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: left;
   color: var(--muted);
 }
 
@@ -919,7 +960,9 @@ nav {
   bottom: -90px;
   width: 240px;
   aspect-ratio: 1;
-  background: url("../img/mandala-magenta.svg") center / contain no-repeat;
+  background-color: var(--magenta);
+  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
   opacity: 0.08;
   transition: transform 1.2s ease;
   pointer-events: none;
@@ -1131,7 +1174,9 @@ nav {
   position: absolute;
   width: 220px;
   aspect-ratio: 1;
-  background: url("../img/mandala-magenta.svg") center / contain no-repeat;
+  background-color: var(--magenta);
+  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
   opacity: 0.08;
   pointer-events: none;
 }
@@ -1178,6 +1223,11 @@ nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+}
+
+.collections.four {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 }
 
 .c-card {
@@ -1327,6 +1377,22 @@ nav {
 
 .pillar p {
   font-size: 0.94rem;
+}
+
+.heritage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.heritage .pillar .p-cat {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 /* ─── Exhibitions ───────────────────────────────────────────────────── */
@@ -1573,7 +1639,9 @@ footer::before {
   top: -160px;
   width: 460px;
   aspect-ratio: 1;
-  background: url("../img/mandala-gold.svg") center / contain no-repeat;
+  background-color: var(--gold);
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
   opacity: 0.12;
   pointer-events: none;
 }
@@ -1655,11 +1723,30 @@ footer h2 {
   justify-content: space-between;
   gap: 10px;
   padding-top: 24px;
+  /* keep clear of the fixed back-to-top button */
+  padding-right: 64px;
   font-size: 0.82rem;
 }
 
 .ft-bottom p {
   color: rgba(253, 247, 240, 0.6);
+}
+
+/* Developer credit, as on Praneel's other sites. Keep it on every site. */
+.ft-credit {
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--ivory) 55%, transparent);
+}
+
+.ft-credit a {
+  color: color-mix(in srgb, var(--gold) 80%, transparent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.ft-credit a:hover {
+  color: var(--ivory);
 }
 
 /* ─── Back to top & reveal ──────────────────────────────────────────── */
@@ -1776,6 +1863,10 @@ footer h2 {
     grid-template-columns: 1fr;
   }
 
+  .collections.four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .products {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1829,7 +1920,9 @@ footer h2 {
 
   .steps,
   .pillars,
-  .collections {
+  .heritage,
+  .collections,
+  .collections.four {
     grid-template-columns: 1fr;
     max-width: 520px;
     margin-inline: auto;
@@ -1846,6 +1939,20 @@ footer h2 {
 }
 
 @media (max-width: 640px) {
+  .hero-badge {
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-badge > div {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .hero-badge span {
+    text-align: center;
+  }
+
   .container {
     padding: 0 16px;
   }
@@ -1896,12 +2003,6 @@ footer h2 {
     gap: 32px;
   }
 
-  .hero-badge {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    margin: -28px auto 0;
-  }
 
   .btn-row .btn {
     flex: 1 1 100%;

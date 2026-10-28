@@ -1,35 +1,71 @@
-# Utsaha website — project brief
+# Utsaaha websites — project brief
 
-Source: call with Pooja Patil, 27 Oct 2026 (see `call-2026-10-27-transcript.txt`, auto-transcribed; Hindi/Kannada parts are garbled), plus corrections from Praneel.
+Sources:
+- Call with Pooja Patil, 27 Oct 2026 (`call-2026-10-27-transcript.txt`, auto-transcribed; Hindi/Kannada parts garbled)
+- Client WhatsApp message + voice note, 28 Oct 2026 (`client-message-2026-10-28.md`, `voice-note-2026-10-28-transcript.txt`; voice note is clear English)
+- Corrections from Praneel
+
 Decision-maker on scope, pricing and timeline: **Prasanna sir**.
 
-## What they want
-A **static, simple website** for Utsaha, a new vertical under Sanmarga ("… Ventures Pvt Ltd"). It is the digital landing page that sends visitors to their apps, which are already built but not live yet.
+## What they want (updated 28 Oct)
+**Two separate static websites**, one per app:
+1. **Utsaaha Lifestyle**: **priority, build first**
+2. **Utsaaha – The Good Food Lab**: after Lifestyle
 
-Two verticals:
-1. **Utsaha Lifestyle**
-2. **Utsaha Good Food Lab**
+Each is the landing page for its own app (apps not live yet). Images and a write-up of the venture are promised by **29 Oct**. The client asked us to say how much time we need.
 
-**Open:** one site with a separate page per vertical, or two separate sites? Pooja will confirm after checking with Prasanna sir. Build it so either works.
+## Decisions (Praneel, 28 Oct)
+1. **Spelling: "Utsaaha"** (double a), as in the client's message. Used everywhere: wordmark, titles, copy, share image.
+2. **"Two children":** every purchase helps **two children** with their foundational education (not "a child", not "poor children").
+3. **Parent company: Sankalp.** Sankalp, Sanmargaha and Utsaaha sit under the same umbrella; the site says Utsaaha is **part of Sankalp**, a social enterprise in education.
+4. **Exhibitions:** 2–4 per month.
+5. **Home-based artisans** (jewellery, crafts, decor) belong to **Lifestyle**. Good Food Lab scope waits for its write-up.
+6. **Developer credit:** footer bottom row says **"Made by Praneel S"**, linking to https://praneel.sindhole.com/contact, the same as on Praneel's other sites (sindhole-polymers, gslawfirm, shrikaa, lux-car-care). Also added to `website-starter`.
 
-## Current approach
-- Build **now with placeholder** images, products and contact details, in the same style and structure as the existing Sanmargaha site.
-- Swap in real content once the app, catalogue, images and other details arrive.
+## Utsaaha Lifestyle: content (from the 28 Oct voice note)
+**What it is:** a platform for women empowerment, with two parts.
 
-## Status (27 Oct 2026)
-Placeholder build is done and tested: 6 pages + 404, SEO (meta, Open Graph, JSON-LD, sitemap, robots, icons, share image), desktop and mobile checks. See `README.md` for the launch checklist. Not yet in git or on GitHub.
+**1. In-house production unit**
+- Traditional everyday / daily-wear outfits:
+  - Women: kurtis
+  - Men: kurtas
+  - Boys: kurtas
+  - Girls: frocks and lehengas
+  - **Petwear:** jackets for cats and dogs
+- **Sustainable, breathable cotton**, with traditional Indian prints: **Ajrak, Kalamkari, Bandhani, Indigo**
+- Traditional weaves: **Ilkal, Paithani**, etc.
+- **Seasonal collections:** each season's designs use one particular print or weave (not all at once)
 
-## Content to tell
-- **Lifestyle – stitching:** handmade, traditionally printed fabrics (Madhubani and similar; exact print names unclear in audio)
-  - Women: everyday ethnic kurtis for college students, young professionals, women in general
-  - Men: everyday traditional printed kurtas
-  - Kids: frocks and kurtas for girls and boys, in the same materials
-- **Marketplace for home makers:** arts and crafts, chutney pudi, papad, etc. from makers in tier-2/3 cities who have no market access. Utsaha buys their products and sells them.
-- **Channels:** the app (online) plus 2–3 offline exhibitions a month in apartment complexes.
-- **Cause link:** every purchase, from ₹99 to ₹3000, helps fund the **education of underprivileged children** who cannot afford it themselves, through Sankalp.
-- **Women empowerment:** the women at their centre are single parents whom they trained and employed.
-- **Positioning:** cause-driven but **not an NGO**. It aims for profit, and the profit helps a cause.
-- **Tone:** emotional, high EQ, "very impressive".
+**2. Home-based artisans**
+- Talented women at home who make **jewellery, arts and crafts, handmade items and decor**
+- They have no access to the public and haven't sold outside before; Utsaaha Lifestyle is their platform
+
+**How it sells**
+- Online app (in progress)
+- Offline exhibitions, **2–4 per month**, at different venues and apartments
+
+**The cause, at three levels**
+1. **Fabric (root):** sustainable cotton creates demand that supports producers; traditional Indian prints keep the heritage alive
+2. **The unit:** hand-picked women (single mothers, women in need, women who run their families). Each one is case-studied, then trained and employed
+3. **The customer:** every purchase contributes to the foundational education of two children through **Sankalp**, the parent company, a social enterprise in education (decided: "two children")
+
+**Positioning / tone** (27 Oct call, still valid): cause-driven but **not an NGO**; emotional, high EQ, "very impressive".
+
+## Utsaaha – The Good Food Lab: content (27 Oct call; write-up pending)
+- Home makers in tier-2/3 towns making chutney pudi, papad, etc. who have no market access; Utsaaha buys and sells their products
+- Same channels (app + exhibitions) and the same cause link
+- Wait for the client's write-up before building
+
+## Plan for two sites
+- **Lifestyle site** = this repo, restructured: home, Collections (in-house range + prints/weaves + seasonal), Artisans (home-based women), Our Cause (three levels), Exhibitions, Contact. Good Food Lab content comes out; at most a footer link to the sister site.
+- **Good Food Lab site** = new repo from `../website-starter`, same house style. A slightly different accent could tell the two apart (open: confirm with Praneel).
+- Both share the maroon/magenta/mandala look so they read as one family.
+
+## Status (28 Oct 2026)
+- Single-site placeholder build is done and tested, and on GitHub (`Praneel7015/utsaha-website`, private)
+- **Lifestyle site restructured (28 Oct):** Home, Collections, Artisans, Our Cause, Exhibitions, Contact, 404, using the voice-note content and all decisions above. Good Food Lab content removed. SEO updated (Sankalp as `parentOrganization`), placeholder art regenerated, "Made by Praneel S" credit added. Checks and desktop/phone tests pass.
+- Still placeholder: photos, product list, this season's print, contact details, domain, app links
+- Next: swap in the client's images and write-up (promised 29 Oct); then build Good Food Lab from `../website-starter`
 
 ## Design direction
 **Match the existing sister sites.** Both are on GitHub (`Praneel7015`):
@@ -54,7 +90,7 @@ Background styling also borrows from two more of Praneel's sites:
 - **Placeholders** for every image, product and contact detail until the client sends theirs. The APK, once received, becomes the reference for colours and screens.
 - **Scope includes** SEO (meta tags, Open Graph, structured data, sitemap, robots, icons) and testing (desktop and mobile, links, console, accessibility basics)
 
-Proposed pages (adapted from template.md):
+Original single-site page list (27 Oct; **superseded** by "Plan for two sites" above, kept for reference):
 - `index.html`: hero, cause stats, the two verticals, how a purchase helps, app CTA
 - `lifestyle.html`: women / men / kids collections (placeholder products)
 - `good-food-lab.html`: home-maker products and maker stories
@@ -62,16 +98,23 @@ Proposed pages (adapted from template.md):
 - `exhibitions.html`: offline apartment exhibitions
 - `contact.html`
 
-If they choose two separate sites, `lifestyle` and `good-food-lab` each become the home page of their own site, sharing the same assets.
 
 ## Waiting on Pooja / Prasanna sir
-- [ ] One site vs two
-- [ ] Updated product list / catalogue (SKUs reduced) + sample images
-- [ ] APK / app build (reference for colours and screens)
-- [ ] Utsaha logo mark (wordmark is in Samarkhan for now)
+- [x] One site vs two → **two sites** (28 Oct)
+- [x] Spelling, "two children", parent company → decided by Praneel (see Decisions)
+- [ ] Images + write-up of the venture (promised 29 Oct)
+- [ ] Updated product list / catalogue + this season's print/weave
+- [ ] APK / app build (reference for colours and screens), one per app
+- [ ] Utsaaha logo mark(s)
 - [ ] Contact email, phone, WhatsApp, address, exhibition schedule, app store links
-- [ ] Domain name (needed for canonical URLs, sitemap, Open Graph)
+- [ ] Domain name(s), one per site
 
 ## Timeline & money
-- Promised: 1–2 days after her confirmation. She suggested **Saturday 31 Oct 2026**, pending Prasanna sir's approval.
-- Pricing: discuss with Prasanna sir.
+- Client asked us to propose a timeline. Earlier suggestion was **Saturday 31 Oct 2026** for one site.
+- Proposed reply: see the end of this brief.
+- Pricing: discuss with Prasanna sir (now for **two** sites).
+
+## Draft reply to the client (for Praneel to edit and send)
+> Namaste ma'am, thank you for the details and the voice note. Noted on two separate websites, with Utsaaha Lifestyle first.
+> Once I receive the images and write-up, I can share the Utsaaha Lifestyle website within **2 working days**, and Utsaaha – The Good Food Lab within **2 working days after that**.
+> I'll also need the contact details (phone, email, WhatsApp, address), the domain name for each site, and the app links once they're live.

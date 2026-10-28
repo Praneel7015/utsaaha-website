@@ -1,4 +1,4 @@
-"""Generate Utsaha's decorative SVG artwork: mandalas, background tiles,
+"""Generate Utsaaha Lifestyle's decorative SVG artwork: mandalas, background tiles,
 logo mark and placeholder photos.
 
 Drawn in code so every piece stays crisp, tiny and easy to recolour.
@@ -173,42 +173,47 @@ def og_svg():
         f'<stop offset="1" stop-color="{MAROON_DARK}" stop-opacity="0"/></radialGradient></defs>'
         f'<rect width="{w}" height="{h}" fill="{MAROON_DARK}"/><rect width="{w}" height="{h}" fill="url(#glow)"/>'
         f'<g transform="translate(700 -40) scale(1.75)" fill="none" stroke="{GOLD}" stroke-width="0.9" color="{GOLD}" opacity="0.35">{mandala_body()}</g>'
-        f'<text x="90" y="300" font-family="Samarkan" font-size="150" fill="{IVORY}">Utsaha</text>'
-        f'<text x="94" y="380" font-family="Georgia, serif" font-size="40" fill="{ROSE}">Handmade with heart. Bought with purpose.</text>'
-        f'<text x="94" y="450" font-family="Georgia, serif" font-size="28" fill="{IVORY}" opacity="0.8">Every purchase helps a child go to school.</text>'
+        f'<text x="90" y="300" font-family="Samarkan" font-size="150" fill="{IVORY}">Utsaaha</text>'
+        f'<text x="98" y="372" font-family="Georgia, serif" font-size="34" letter-spacing="12" fill="{GOLD}">LIFESTYLE</text>'
+        f'<text x="94" y="440" font-family="Georgia, serif" font-size="40" fill="{ROSE}">Handmade with heart. Bought with purpose.</text>'
+        f'<text x="94" y="500" font-family="Georgia, serif" font-size="28" fill="{IVORY}" opacity="0.8">Every purchase helps two children learn.</text>'
         "</svg>\n"
     )
 
 
 PLACEHOLDERS = {
     # name: (label, width, height, gradient)
-    "hero": ("Utsaha artisans at work", 800, 1000, (MAROON, MAGENTA)),
-    "lifestyle": ("Utsaha Lifestyle", 800, 1000, (MAGENTA, MAROON)),
-    "good-food-lab": ("Utsaha Good Food Lab", 800, 1000, (MAROON, "#A3502A")),
+    "hero": ("Utsaaha women at work", 800, 1000, (MAROON, MAGENTA)),
+    "in-house": ("Our in-house unit", 800, 1000, (MAGENTA, MAROON)),
+    "home-artisans": ("Home-based artisans", 800, 1000, (MAROON, "#A3502A")),
     "women": ("Women's kurtis", 800, 1000, (MAGENTA, MAROON)),
     "men": ("Men's kurtas", 800, 1000, (MAROON, MAROON_DARK)),
-    "kids": ("Kids' frocks & kurtas", 800, 1000, ("#C2437F", MAROON)),
-    "artisans": ("Our women artisans", 1200, 800, (MAROON, MAGENTA)),
-    "children": ("Children we support", 1200, 800, (MAGENTA, MAROON_DARK)),
-    "makers": ("Home makers", 1200, 800, (MAROON, "#A3502A")),
-    "exhibition": ("Utsaha exhibition", 1200, 800, (MAROON_DARK, MAGENTA)),
-    "chutney-pudi": ("Chutney pudi", 800, 800, ("#A3502A", MAROON)),
-    "papad": ("Papad", 800, 800, (MAROON, "#A3502A")),
-    "crafts": ("Handmade crafts", 800, 800, (MAGENTA, "#A3502A")),
+    "kids": ("Kids' kurtas, frocks & lehengas", 800, 1000, ("#C2437F", MAROON)),
+    "pets": ("Jackets for cats & dogs", 800, 1000, (MAROON_DARK, MAGENTA)),
+    "jewellery": ("Handmade jewellery", 800, 1000, (MAGENTA, "#A3502A")),
+    "crafts": ("Arts & crafts", 800, 1000, (MAROON, "#A3502A")),
+    "decor": ("Handmade decor", 800, 1000, ("#A3502A", MAROON)),
+    "unit": ("Women at our unit", 1200, 800, (MAROON, MAGENTA)),
+    "artisan-home": ("An artisan at home", 1200, 800, (MAROON, "#A3502A")),
+    "fabric": ("Sustainable cotton & heritage prints", 1200, 800, (MAROON_DARK, MAGENTA)),
+    "children": ("Children learning through Sankalp", 1200, 800, (MAGENTA, MAROON_DARK)),
+    "exhibition": ("Utsaaha exhibition", 1200, 800, (MAROON_DARK, MAGENTA)),
+    "season": ("This season's print", 1200, 800, (MAGENTA, MAROON)),
     "kurti": ("Kurti", 800, 800, (MAGENTA, MAROON)),
     "kurta": ("Kurta", 800, 800, (MAROON, MAROON_DARK)),
+    "boys-kurta": ("Boys' kurta", 800, 800, (MAROON, "#C2437F")),
     "frock": ("Frock", 800, 800, ("#C2437F", MAROON)),
-    "kids-kurta": ("Kids' kurta", 800, 800, (MAROON, "#C2437F")),
-    "art": ("Handmade art", 800, 800, (MAROON_DARK, MAGENTA)),
+    "lehenga": ("Lehenga", 800, 800, (MAGENTA, "#C2437F")),
+    "pet-jacket": ("Pet jacket", 800, 800, (MAROON_DARK, MAGENTA)),
+    "jewellery-sq": ("Jewellery", 800, 800, (MAGENTA, "#A3502A")),
+    "craft-sq": ("Craft piece", 800, 800, (MAROON, "#A3502A")),
+    "decor-sq": ("Decor piece", 800, 800, ("#A3502A", MAROON)),
 }
 
 
 def main():
     files = {
-        IMG / "mandala-maroon.svg": mandala_svg(MAROON),
-        IMG / "mandala-magenta.svg": mandala_svg(MAGENTA),
-        IMG / "mandala-gold.svg": mandala_svg(GOLD),
-        IMG / "mandala-rose.svg": mandala_svg(ROSE),
+        # Page mandalas are CC0 artwork (assets/img/mandala-ornate.svg, mandala-lotus.svg); see CREDITS.md.
         IMG / "tile-light.svg": tile_svg(MAROON, 0.045),
         IMG / "tile-dark.svg": tile_svg(GOLD, 0.09),
         IMG / "logo-mark.svg": logo_mark_svg(),
