@@ -12,6 +12,9 @@
   // PLACEHOLDER: the sister site's real domain.
   const GOOD_FOOD_LAB_URL = "https://goodfoodlab.utsaaha.example/";
 
+  // Prefilled first message for the floating WhatsApp button.
+  const WA_GREETING = "Hello Utsaaha Lifestyle, I'd like to know more.";
+
   const FOOTER_HTML = `
 <footer>
   <div class="container">
@@ -82,6 +85,19 @@
     </div>
   </div>
 </footer>
+
+<!-- Floating call + WhatsApp buttons on every page (as on Vishwanathguruji and astro-site). -->
+<div class="fab" role="group" aria-label="Call or WhatsApp us">
+  <a class="fab-btn fab-call" href="tel:${CONTACT.phoneHref}" aria-label="Call us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+    <span class="fab-tip" aria-hidden="true">Call us</span>
+  </a>
+  <a class="fab-btn fab-wa" href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(WA_GREETING)}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <span class="fab-ring" aria-hidden="true"></span>
+    <img src="assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="28" height="28" />
+    <span class="fab-tip" aria-hidden="true">Chat on WhatsApp</span>
+  </a>
+</div>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>

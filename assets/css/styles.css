@@ -1621,7 +1621,8 @@ nav {
 
 footer {
   position: relative;
-  padding: 72px 0 28px;
+  /* bottom room for the floating buttons */
+  padding: 72px 0 96px;
   background-color: var(--maroon-deep);
   background-image:
     radial-gradient(ellipse 60% 80% at 100% 0%, rgba(176, 24, 106, 0.3), transparent 60%),
@@ -1745,8 +1746,8 @@ footer h2 {
   justify-content: space-between;
   gap: 10px;
   padding-top: 24px;
-  /* keep clear of the fixed back-to-top button */
-  padding-right: 64px;
+  /* keep clear of the floating call / WhatsApp buttons */
+  padding-right: 84px;
   font-size: 0.82rem;
 }
 
@@ -1773,9 +1774,10 @@ footer h2 {
 
 /* ─── Back to top & reveal ──────────────────────────────────────────── */
 
+/* Back to top sits bottom-left; the call / WhatsApp buttons own the right. */
 .to-top {
   position: fixed;
-  right: 20px;
+  left: 20px;
   bottom: 20px;
   z-index: 1200;
   display: grid;
@@ -1810,6 +1812,142 @@ footer h2 {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
+}
+
+/*
+ * Floating call + WhatsApp buttons, on every page and screen size (the
+ * Vishwanathguruji / astro-site format): call above WhatsApp on the right,
+ * WhatsApp with a pulsing ring, a label sliding out on hover.
+ */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.fab-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid color-mix(in srgb, #fff 85%, transparent);
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--maroon-deep) 30%, transparent);
+  transition: transform 0.2s ease;
+}
+
+.fab-btn:hover {
+  transform: scale(1.08);
+}
+
+.fab-call {
+  background: var(--maroon);
+}
+
+.fab-call:hover {
+  background: var(--magenta);
+}
+
+.fab-call svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fab-wa {
+  background: var(--whatsapp);
+}
+
+.fab-wa img {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+.fab-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  animation: fab-pulse 2.5s ease-out infinite;
+}
+
+@keyframes fab-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.fab-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 8px;
+  background: var(--maroon-deep);
+  color: var(--ivory);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition: var(--ease);
+}
+
+@media (hover: hover) {
+  .fab-btn:hover .fab-tip,
+  .fab-btn:focus-visible .fab-tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .fab {
+    right: 16px;
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .fab-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .to-top {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  footer {
+    padding-bottom: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-ring {
+    display: none;
+  }
 }
 
 .rv {

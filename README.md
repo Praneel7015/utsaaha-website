@@ -32,6 +32,7 @@ Then open http://localhost:5510.
 
 - **Colours, fonts, spacing:** tokens at the top of `assets/css/styles.css` (`--maroon`, `--magenta`, `--gold`, …)
 - **Navigation:** `assets/js/navigation.js` (one list feeds desktop and mobile)
+- **Floating call + WhatsApp buttons** (bottom right, every page) and back-to-top (bottom left): in `assets/js/footer.js`, using the same `CONTACT` numbers; the prefilled WhatsApp message is `WA_GREETING`
 - **Footer + all contact details:** `CONTACT` object at the top of `assets/js/footer.js`
 - **Shared behaviour:** `assets/js/main.js` (sticky header, mobile menu, reveal animations, product filter, contact form, back-to-top)
 - **Logo:** `assets/img/logo-mark.svg` + the word "Utsaha" set in Samarkhan (`.logo-text`)
