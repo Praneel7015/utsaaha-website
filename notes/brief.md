@@ -54,7 +54,7 @@ Each is the landing page for its own app (apps not live yet). Images and a write
 ## Utsaaha – The Good Food Lab: content (27 Oct call; write-up pending)
 - Home makers in tier-2/3 towns making chutney pudi, papad, etc. who have no market access; Utsaaha buys and sells their products
 - Same channels (app + exhibitions) and the same cause link
-- Wait for the client's write-up before building
+- Write-up still not received on 31 Oct; built with placeholders (see the Good Food Lab repo's brief)
 
 ## Plan for two sites
 - **Lifestyle site** = this repo, restructured: home, Collections (in-house range + prints/weaves + seasonal), Artisans (home-based women), Our Cause (three levels), Exhibitions, Contact. Good Food Lab content comes out; at most a footer link to the sister site.
@@ -65,7 +65,8 @@ Each is the landing page for its own app (apps not live yet). Images and a write
 - Single-site placeholder build is done and tested, and on GitHub (`Praneel7015/utsaha-website`, private)
 - **Lifestyle site restructured (28 Oct):** Home, Collections, Artisans, Our Cause, Exhibitions, Contact, 404, using the voice-note content and all decisions above. Good Food Lab content removed. SEO updated (Sankalp as `parentOrganization`), placeholder art regenerated, "Made by Praneel S" credit added. Checks and desktop/phone tests pass.
 - Still placeholder: photos, product list, this season's print, contact details, domain, app links
-- Next: swap in the client's images and write-up (promised 29 Oct); then build Good Food Lab from `../website-starter`
+- **Good Food Lab built (31 Oct)** as a placeholder site in `../utsaaha-good-food-lab` (its own repo), from this site's structure with a chilli/turmeric accent; both footers link to each other. Its specifics are in `../utsaaha-good-food-lab/notes/brief.md`.
+- Next: swap in the client's images and write-ups when they arrive (promised 29 Oct, not received by 31 Oct)
 
 ## Design direction
 **Match the existing sister sites.** Both are on GitHub (`Praneel7015`):

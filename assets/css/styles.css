@@ -1716,6 +1716,28 @@ footer h2 {
   color: #fff;
 }
 
+/* Link to the sister brand, Utsaaha – The Good Food Lab. */
+.ft-sister {
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(212, 162, 76, 0.2);
+  font-size: 0.85rem;
+}
+
+.ft-sister p {
+  color: rgba(253, 247, 240, 0.7);
+}
+
+.ft-sister a {
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ft-sister a:hover {
+  color: #fff;
+}
+
 .ft-bottom {
   position: relative;
   display: flex;

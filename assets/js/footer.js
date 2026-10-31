@@ -9,6 +9,9 @@
     city: "Bengaluru, Karnataka",
   };
 
+  // PLACEHOLDER: the sister site's real domain.
+  const GOOD_FOOD_LAB_URL = "https://goodfoodlab.utsaaha.example/";
+
   const FOOTER_HTML = `
 <footer>
   <div class="container">
@@ -66,6 +69,10 @@
           <li>${CONTACT.city}</li>
         </ul>
       </div>
+    </div>
+
+    <div class="ft-sister">
+      <p>Our sister brand <a href="${GOOD_FOOD_LAB_URL}" target="_blank" rel="noopener">Utsaaha – The Good Food Lab</a>: home-made chutney pudis, papads and more from women home makers.</p>
     </div>
 
     <div class="ft-bottom">

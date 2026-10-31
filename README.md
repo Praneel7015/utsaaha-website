@@ -2,7 +2,7 @@
 
 Static landing site for **Utsaaha Lifestyle**, a part of **Sankalp**. It's a platform for women empowerment with two parts: an **in-house unit** where women we trained stitch everyday ethnic wear in sustainable cotton and heritage prints, and **home-based women artisans** who make jewellery, crafts and decor. Every purchase helps two children with their foundational education.
 
-The sister site, **Utsaaha – The Good Food Lab**, is a separate website (to be built from `../website-starter`).
+The sister site, **Utsaaha – The Good Food Lab**, is a separate website (`../utsaaha-good-food-lab`) built from this one's structure, with a chilli and turmeric accent. Both footers link to each other.
 
 Built in the same format as the Sanmargaha site (static HTML, one stylesheet, vanilla JavaScript, no build step), with mandala background styling from Vishwanathguruji and astro-site.
 
@@ -60,6 +60,7 @@ Everything marked PLACEHOLDER must be replaced before going live. `check_site.py
 - [ ] **Exhibitions:** add real dates and venues in `exhibitions.html`
 - [ ] **Season:** name this season's print or weave in `collections.html`
 - [ ] **Social links:** fill the `#` links in `footer.js` and `sameAs` in the JSON-LD
+- [ ] **Sister site:** set `GOOD_FOOD_LAB_URL` in `footer.js` to the Good Food Lab's real domain
 - [ ] **App:** once live, add Play Store / App Store links to the app sections
 - [ ] **Logo:** swap in the client's logo mark if they have one, then rerun `tools/make_icons.sh`
 - [ ] Update `lastmod` in `sitemap.xml`, submit it in Google Search Console
