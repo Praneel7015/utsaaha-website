@@ -89,6 +89,10 @@
 
     const noResults = qs("#noResults");
     const buttons = qsa(".fbtn");
+    const emptyMessages = {
+      boys: "The boys' collection is coming soon. Check back for new pieces.",
+      default: "Nothing here yet. New pieces are on their way.",
+    };
 
     const applyFilter = (value) => {
       let visible = 0;
@@ -106,6 +110,7 @@
       });
 
       if (noResults) {
+        noResults.textContent = emptyMessages[value] || emptyMessages.default;
         noResults.classList.toggle("show", visible === 0);
       }
     };

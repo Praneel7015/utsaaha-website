@@ -15,8 +15,7 @@
 <header id="hdr">
   <nav class="container" aria-label="Main">
     <a class="logo" href="index.html" aria-label="Utsaaha Lifestyle home">
-      <img class="logo-image" src="assets/img/logo-mark.svg" alt="" width="40" height="40" />
-      <span class="logo-words"><span class="logo-text">Utsaaha</span><span class="logo-sub">Lifestyle</span></span>
+      <img class="logo-image" src="assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" />
     </a>
     <ul class="nav-links">
       ${items}
