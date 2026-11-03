@@ -21,8 +21,9 @@
     <div class="ft-grid">
       <div class="ft-brand">
         <a class="logo" href="index.html" aria-label="Utsaaha Lifestyle home">
-          <img class="logo-image" src="assets/img/logo-mark.svg" alt="" width="40" height="40" loading="lazy" />
-          <span class="logo-words"><span class="logo-text">Utsaaha</span><span class="logo-sub">Lifestyle</span></span>
+          <span class="footer-logo-surface">
+            <img class="logo-image" src="assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" loading="lazy" />
+          </span>
         </a>
         <p>Everyday ethnic wear in sustainable cotton and heritage prints, stitched by women we trained, and handmade treasures from women artisans at home. Every purchase helps two children learn.</p>
         <div class="ft-socials">
@@ -57,7 +58,8 @@
         <ul class="ft-links">
           <li><a href="collections.html#range">Women's Kurtis</a></li>
           <li><a href="collections.html#range">Men's Kurtas</a></li>
-          <li><a href="collections.html#range">Kids' Wear</a></li>
+          <li><a href="collections.html#range">Girls' Wear</a></li>
+          <li><a href="collections.html#range">Boys' Wear</a></li>
           <li><a href="collections.html#range">Pet Jackets</a></li>
           <li><a href="artisans.html#crafts">Artisan Pieces</a></li>
         </ul>
