@@ -132,7 +132,7 @@
 
     if (!form || !formWrapper || !okPanel) return;
 
-    // Pre-select the topic when arriving from e.g. contact.html?topic=exhibition
+    // Pre-select the topic when arriving from e.g. /contact/?topic=exhibition
     const topic = new URLSearchParams(globalThis.location.search).get("topic");
     const topicSelect = qs("#topic", form);
     if (topic && topicSelect && qs(`option[value="${CSS.escape(topic)}"]`, topicSelect)) {

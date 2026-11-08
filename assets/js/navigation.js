@@ -1,10 +1,10 @@
 (() => {
   const LINKS = [
-    { href: "index.html", page: "home", label: "Home" },
-    { href: "collections.html", page: "collections", label: "Collections" },
-    { href: "artisans.html", page: "artisans", label: "Artisans" },
-    { href: "our-cause.html", page: "our-cause", label: "Our Cause" },
-    { href: "exhibitions.html", page: "exhibitions", label: "Exhibitions" },
+    { href: "/", page: "home", label: "Home" },
+    { href: "/collections/", page: "collections", label: "Collections" },
+    { href: "/artisans/", page: "artisans", label: "Artisans" },
+    { href: "/our-cause/", page: "our-cause", label: "Our Cause" },
+    { href: "/exhibitions/", page: "exhibitions", label: "Exhibitions" },
   ];
 
   const items = LINKS.map(
@@ -14,12 +14,12 @@
   const NAVIGATION_HTML = `
 <header id="hdr">
   <nav class="container" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="Utsaaha Lifestyle home">
+    <a class="logo" href="/" aria-label="Utsaaha Lifestyle home">
       <img class="logo-image" src="assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" />
     </a>
     <ul class="nav-links">
       ${items}
-      <li><a class="nav-cta" href="contact.html" data-page="contact">Contact</a></li>
+      <li><a class="nav-cta" href="/contact/" data-page="contact">Contact</a></li>
     </ul>
     <button class="ham" id="hamBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
       <span></span><span></span><span></span>
@@ -30,11 +30,11 @@
 <div class="mob-menu" id="mobMenu" aria-label="Mobile menu">
   <ul>
     ${items}
-    <li><a href="contact.html" data-page="contact">Contact</a></li>
+    <li><a href="/contact/" data-page="contact">Contact</a></li>
   </ul>
   <div class="mob-menu-cta">
-    <a class="btn btn-p" href="collections.html">Explore Collections</a>
-    <a class="btn btn-s" href="artisans.html">Meet the Artisans</a>
+    <a class="btn btn-p" href="/collections/">Explore Collections</a>
+    <a class="btn btn-s" href="/artisans/">Meet the Artisans</a>
   </div>
 </div>
 `;

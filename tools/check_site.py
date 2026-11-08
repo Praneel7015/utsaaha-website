@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = sorted(p for p in ROOT.glob("*.html"))
+PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / route / "index.html" for route in ("artisans", "collections", "contact", "exhibitions", "our-cause"))])
 PLACEHOLDER_MARKERS = ["utsaaha.example", "90000 00000", "9000000000", "placeholders/"]
 
 
@@ -187,7 +187,7 @@ def main():
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for page in PAGES:
         if page.name != "404.html":
-            loc = "/" if page.name == "index.html" else "/" + page.name
+            loc = "/" if page.parent == ROOT and page.name == "index.html" else ("/" + page.parent.name + "/" if page.parent != ROOT else "/" + page.name)
             if not re.search(rf"<loc>[^<]*{re.escape(loc)}</loc>", sitemap):
                 errors.append(f"sitemap.xml: {page.name} is missing")
 

@@ -1,6 +1,6 @@
 (() => {
   // PLACEHOLDER contact details: replace once the client confirms them.
-  // Also update contact.html and the JSON-LD in index.html.
+  // Also update /contact/ and the JSON-LD in /.
   const CONTACT = {
     email: "hello@utsaaha.example",
     phone: "+91 90000 00000",
@@ -20,7 +20,7 @@
   <div class="container">
     <div class="ft-grid">
       <div class="ft-brand">
-        <a class="logo" href="index.html" aria-label="Utsaaha Lifestyle home">
+        <a class="logo" href="/" aria-label="Utsaaha Lifestyle home">
           <span class="footer-logo-surface">
             <img class="logo-image" src="assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" loading="lazy" />
           </span>
@@ -45,23 +45,23 @@
       <div class="ft-col">
         <h2>Explore</h2>
         <ul class="ft-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="artisans.html">Our Artisans</a></li>
-          <li><a href="our-cause.html">Our Cause</a></li>
-          <li><a href="exhibitions.html">Exhibitions</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/artisans/">Our Artisans</a></li>
+          <li><a href="/our-cause/">Our Cause</a></li>
+          <li><a href="/exhibitions/">Exhibitions</a></li>
+          <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
 
       <div class="ft-col">
         <h2>Shop</h2>
         <ul class="ft-links">
-          <li><a href="collections.html#range">Women's Kurtis</a></li>
-          <li><a href="collections.html#range">Men's Kurtas</a></li>
-          <li><a href="collections.html#range">Girls' Wear</a></li>
-          <li><a href="collections.html#range">Boys' Wear</a></li>
-          <li><a href="collections.html#range">Pet Jackets</a></li>
-          <li><a href="artisans.html#crafts">Artisan Pieces</a></li>
+          <li><a href="/collections/#range">Women's Kurtis</a></li>
+          <li><a href="/collections/#range">Men's Kurtas</a></li>
+          <li><a href="/collections/#range">Girls' Wear</a></li>
+          <li><a href="/collections/#range">Boys' Wear</a></li>
+          <li><a href="/collections/#range">Pet Jackets</a></li>
+          <li><a href="/artisans/#crafts">Artisan Pieces</a></li>
         </ul>
       </div>
 
