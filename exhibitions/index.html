@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Exhibitions | Utsaaha Lifestyle in Your Apartment Community</title>
   <meta name="description" content="Utsaaha Lifestyle holds two to four exhibitions every month at venues and apartment communities. See upcoming dates or invite us to yours." />
-  <link rel="canonical" href="https://utsaaha.example/exhibitions.html" />
+  <link rel="canonical" href="https://utsaaha.example/exhibitions/" />
   <meta name="theme-color" content="#7a1631" />
 
   <meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Utsaaha Exhibitions | Meet us in your neighbourhood" />
   <meta property="og:description" content="Two to four exhibitions every month. Feel the fabric, try the fit and meet the women behind Utsaaha." />
-  <meta property="og:url" content="https://utsaaha.example/exhibitions.html" />
+  <meta property="og:url" content="https://utsaaha.example/exhibitions/" />
   <meta property="og:image" content="https://utsaaha.example/assets/img/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,12 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="preload" href="assets/fonts/Samarkhan.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="/assets/fonts/Samarkhan.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
 
-  <script src="assets/js/navigation.js" defer></script>
-  <script src="assets/js/footer.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="/assets/js/navigation.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -41,7 +41,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://utsaaha.example/" },
-      { "@type": "ListItem", "position": 2, "name": "Exhibitions", "item": "https://utsaaha.example/exhibitions.html" }
+      { "@type": "ListItem", "position": 2, "name": "Exhibitions", "item": "https://utsaaha.example/exhibitions/" }
     ]
   }
   </script>
@@ -58,7 +58,7 @@
       <div class="container">
         <nav aria-label="Breadcrumb">
           <ol class="crumbs">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li aria-current="page">Exhibitions</li>
           </ol>
         </nav>
@@ -72,7 +72,7 @@
         <div class="split">
           <div class="split-media rv">
             <div class="frame">
-              <img src="assets/img/products/women-10.jpg" alt="A printed cotton outfit available at an Utsaaha exhibition" width="1200" height="800" loading="lazy" />
+              <picture><source srcset="/assets/img/products/women-10.webp" type="image/webp" /><img src="/assets/img/products/women-10.jpg" alt="A printed cotton outfit available at an Utsaaha exhibition" width="1200" height="800" loading="lazy" /></picture>
             </div>
           </div>
           <div class="split-text rv d2">
@@ -106,7 +106,7 @@
               <h3>Apartment exhibition</h3>
               <p>Venue to be announced · Collections and artisan pieces</p>
             </div>
-            <a class="btn btn-s btn-sm" href="contact.html?topic=exhibition">Get details</a>
+            <a class="btn btn-s btn-sm" href="/contact/?topic=exhibition">Get details</a>
           </article>
           <article class="event rv">
             <div class="event-date"><div><strong>TBA</strong><span>Nov</span></div></div>
@@ -114,7 +114,7 @@
               <h3>Apartment exhibition</h3>
               <p>Venue to be announced · Collections and artisan pieces</p>
             </div>
-            <a class="btn btn-s btn-sm" href="contact.html?topic=exhibition">Get details</a>
+            <a class="btn btn-s btn-sm" href="/contact/?topic=exhibition">Get details</a>
           </article>
           <article class="event rv">
             <div class="event-date"><div><strong>TBA</strong><span>Dec</span></div></div>
@@ -122,7 +122,7 @@
               <h3>Apartment exhibition</h3>
               <p>Venue to be announced · Collections and artisan pieces</p>
             </div>
-            <a class="btn btn-s btn-sm" href="contact.html?topic=exhibition">Get details</a>
+            <a class="btn btn-s btn-sm" href="/contact/?topic=exhibition">Get details</a>
           </article>
         </div>
       </div>
@@ -135,8 +135,8 @@
         <h2>Host Utsaaha <em>in your apartment</em></h2>
         <p>Part of an apartment association or residents' group? Invite us. We bring the whole exhibition, and your neighbours get to shop with purpose.</p>
         <div class="btn-row">
-          <a class="btn btn-w" href="contact.html?topic=exhibition">Invite us</a>
-          <a class="btn btn-ghost" href="our-cause.html">Why it matters</a>
+          <a class="btn btn-w" href="/contact/?topic=exhibition">Invite us</a>
+          <a class="btn btn-ghost" href="/our-cause/">Why it matters</a>
         </div>
       </div>
     </section>
