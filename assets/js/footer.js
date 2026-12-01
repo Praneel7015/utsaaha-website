@@ -97,7 +97,7 @@
   </a>
   <a class="fab-btn fab-wa" href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(WA_GREETING)}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <span class="fab-ring" aria-hidden="true"></span>
-    <img src="assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="28" height="28" />
+    <img src="${siteRoot}/assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="28" height="28" />
     <span class="fab-tip" aria-hidden="true">Chat on WhatsApp</span>
   </a>
 </div>
