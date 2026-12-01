@@ -1,4 +1,5 @@
 (() => {
+  const siteRoot = location.hostname === "praneel7015.github.io" ? "/utsaaha-website" : "";
   // PLACEHOLDER contact details: replace once the client confirms them.
   // Also update /contact/ and the JSON-LD in /.
   const CONTACT = {
@@ -20,24 +21,24 @@
   <div class="container">
     <div class="ft-grid">
       <div class="ft-brand">
-        <a class="logo" href="/" aria-label="Utsaaha Lifestyle home">
+        <a class="logo" href="${siteRoot}/" aria-label="Utsaaha Lifestyle home">
           <span class="footer-logo-surface">
-            <img class="logo-image" src="assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" loading="lazy" />
+            <img class="logo-image" src="${siteRoot}/assets/img/logo-clean.png" alt="Utsaaha Lifestyle" width="160" height="56" loading="lazy" />
           </span>
         </a>
         <p>Everyday ethnic wear in sustainable cotton and heritage prints, stitched by women we trained, and handmade treasures from women artisans at home. Every purchase helps two children learn.</p>
         <div class="ft-socials">
           <a class="soc-btn" href="#" aria-label="Utsaaha on Instagram">
-            <img src="assets/img/icons/instagram-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+            <img src="${siteRoot}/assets/img/icons/instagram-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
           <a class="soc-btn" href="#" aria-label="Utsaaha on Facebook">
-            <img src="assets/img/icons/facebook-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+            <img src="${siteRoot}/assets/img/icons/facebook-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
           <a class="soc-btn" href="#" aria-label="Utsaaha on YouTube">
-            <img src="assets/img/icons/youtube-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+            <img src="${siteRoot}/assets/img/icons/youtube-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
           <a class="soc-btn" href="https://wa.me/${CONTACT.whatsapp}" aria-label="Chat with Utsaaha on WhatsApp" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+            <img src="${siteRoot}/assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
           </a>
         </div>
       </div>
@@ -45,23 +46,23 @@
       <div class="ft-col">
         <h2>Explore</h2>
         <ul class="ft-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/artisans/">Our Artisans</a></li>
-          <li><a href="/our-cause/">Our Cause</a></li>
-          <li><a href="/exhibitions/">Exhibitions</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          <li><a href="${siteRoot}/">Home</a></li>
+          <li><a href="${siteRoot}/artisans/">Our Artisans</a></li>
+          <li><a href="${siteRoot}/our-cause/">Our Cause</a></li>
+          <li><a href="${siteRoot}/exhibitions/">Exhibitions</a></li>
+          <li><a href="${siteRoot}/contact/">Contact</a></li>
         </ul>
       </div>
 
       <div class="ft-col">
         <h2>Shop</h2>
         <ul class="ft-links">
-          <li><a href="/collections/#range">Women's Kurtis</a></li>
-          <li><a href="/collections/#range">Men's Kurtas</a></li>
-          <li><a href="/collections/#range">Girls' Wear</a></li>
-          <li><a href="/collections/#range">Boys' Wear</a></li>
-          <li><a href="/collections/#range">Pet Jackets</a></li>
-          <li><a href="/artisans/#crafts">Artisan Pieces</a></li>
+          <li><a href="${siteRoot}/collections/#range">Women's Kurtis</a></li>
+          <li><a href="${siteRoot}/collections/#range">Men's Kurtas</a></li>
+          <li><a href="${siteRoot}/collections/#range">Girls' Wear</a></li>
+          <li><a href="${siteRoot}/collections/#range">Boys' Wear</a></li>
+          <li><a href="${siteRoot}/collections/#range">Pet Jackets</a></li>
+          <li><a href="${siteRoot}/artisans/#crafts">Artisan Pieces</a></li>
         </ul>
       </div>
 

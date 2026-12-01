@@ -6,17 +6,19 @@
   <title>Page not found | Utsaaha Lifestyle</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#7a1631" />
-  <!-- Absolute paths so this page also works for missing URLs in sub-folders. -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    const projectRoot = location.hostname === "praneel7015.github.io" ? "/utsaaha-website/" : "/";
+    document.write(`<base href="${projectRoot}">`);
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <base href="/" />
-  <script src="/assets/js/navigation.js" defer></script>
-  <script src="/assets/js/footer.js" defer></script>
-  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,8 +33,8 @@
         <h1>This page has wandered off</h1>
         <p>The page you are looking for doesn't exist or has moved. Let's get you back to something beautiful.</p>
         <div class="btn-row">
-          <a class="btn btn-p" href="/">Back to home</a>
-          <a class="btn btn-s" href="/collections/">Explore Collections</a>
+          <a class="btn btn-p" href="">Back to home</a>
+          <a class="btn btn-s" href="collections/">Explore Collections</a>
         </div>
       </div>
     </section>
