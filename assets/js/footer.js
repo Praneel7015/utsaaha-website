@@ -64,8 +64,6 @@
           <li><a href="${siteRoot}/collections/#range">Women's Kurtis</a></li>
           <li><a href="${siteRoot}/collections/#range">Men's Kurtas</a></li>
           <li><a href="${siteRoot}/collections/#range">Girls' Wear</a></li>
-          <li><a href="${siteRoot}/collections/#range">Boys' Wear</a></li>
-          <li><a href="${siteRoot}/collections/#range">Pet Jackets</a></li>
           <li><a href="${siteRoot}/artisans/#crafts">Artisan Pieces</a></li>
         </ul>
       </div>

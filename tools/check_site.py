@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / route / "index.html" for route in ("artisans", "collections", "contact", "exhibitions", "our-cause"))])
+PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / route / "index.html" for route in ("apps", "artisans", "collections", "contact", "exhibitions", "our-cause"))])
 PLACEHOLDER_MARKERS = ["utsaaha.example", "90000 00000", "9000000000", "placeholders/"]
 
 
@@ -138,7 +138,7 @@ def main():
                 warnings.append(f"{name}: <img src={src}> has no width/height (layout shift)")
 
         for url in p.links:
-            target = local_target(url, ROOT)
+            target = local_target(url, page.parent)
             if target and not target.exists():
                 errors.append(f"{name}: broken link {url}")
 

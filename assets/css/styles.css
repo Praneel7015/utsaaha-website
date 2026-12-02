@@ -19,8 +19,8 @@
   --maroon: #7a1631;
   --maroon-dark: #4e0b1f;
   --maroon-deep: #2e0613;
-  --magenta: #b0186a;
-  --magenta-dark: #8a1053;
+  --magenta: #c01652;
+  --magenta-dark: #941342;
   --rose: #f3c6d9;
   --rose-pale: #fbeef3;
   --gold: #d4a24c;
@@ -1351,8 +1351,8 @@ body[data-page="home"] .split-media .frame img {
 }
 
 .fbtn.active {
-  background: var(--maroon);
-  border-color: var(--maroon);
+  background: var(--magenta);
+  border-color: var(--magenta);
   color: #fff;
 }
 
@@ -1360,6 +1360,63 @@ body[data-page="home"] .split-media .frame img {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 22px;
+}
+
+.featured-products {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.category-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 960px;
+  margin: 32px auto 36px;
+}
+
+.category-shortcuts a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+  transition: var(--ease);
+}
+
+.category-shortcuts a:hover,
+.category-shortcuts a:focus-visible {
+  border-color: var(--magenta);
+  background: var(--rose-pale);
+  transform: translateY(-2px);
+}
+
+.category-shortcuts span {
+  color: var(--magenta-dark);
+  font-weight: 700;
+}
+
+.category-shortcuts small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.category-shortcuts b {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--magenta);
+}
+
+.featured-cta {
+  justify-content: center;
+  margin-top: 30px;
 }
 
 .p-card {
@@ -2118,6 +2175,10 @@ footer h2 {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .featured-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .ft-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2181,6 +2242,10 @@ footer h2 {
     margin-inline: auto;
   }
 
+  .category-shortcuts {
+    max-width: 620px;
+  }
+
   .facts {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2223,6 +2288,16 @@ footer h2 {
   .products {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+
+  .featured-products {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
+  .category-shortcuts {
+    grid-template-columns: 1fr;
+    max-width: 460px;
   }
 
   .fact {

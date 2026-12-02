@@ -90,7 +90,6 @@
     const noResults = qs("#noResults");
     const buttons = qsa(".fbtn");
     const emptyMessages = {
-      boys: "No boys’ styles are shown in this website preview yet. Browse the app for the full catalogue.",
       default: "Nothing here yet. New pieces are on their way.",
     };
 
@@ -119,7 +118,11 @@
       button.addEventListener("click", () => applyFilter(button.dataset.val));
     });
 
-    applyFilter("all");
+    const requestedFilter = new URLSearchParams(globalThis.location.search).get("category");
+    const initialFilter = buttons.some((button) => button.dataset.val === requestedFilter)
+      ? requestedFilter
+      : "all";
+    applyFilter(initialFilter);
   };
 
   // Until a real form endpoint is configured (data-route-email="true"),
