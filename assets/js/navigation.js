@@ -20,7 +20,8 @@
     </a>
     <ul class="nav-links">
       ${items}
-      <li><a class="nav-cta" href="${siteRoot}/contact/" data-page="contact">Contact</a></li>
+      <li><a href="${siteRoot}/contact/" data-page="contact">Contact</a></li>
+      <li><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in app <span aria-hidden="true">↗</span></a></li>
     </ul>
     <button class="ham" id="hamBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
       <span></span><span></span><span></span>
@@ -34,8 +35,8 @@
     <li><a href="${siteRoot}/contact/" data-page="contact">Contact</a></li>
   </ul>
   <div class="mob-menu-cta">
-    <a class="btn btn-p" href="${siteRoot}/collections/">Explore Collections</a>
-    <a class="btn btn-s" href="${siteRoot}/artisans/">Meet the Artisans</a>
+    <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in the app</a>
+    <a class="btn btn-s" href="${siteRoot}/collections/">Browse collections</a>
   </div>
 </div>
 `;
