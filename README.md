@@ -12,6 +12,7 @@ Project brief, call notes and client messages: [`notes/brief.md`](notes/brief.md
 
 | File | Page |
 |---|---|
+| `apps/index.html` | Google Play links for customer, delivery partner, and seller apps |
 | `index.html` | Home: hero, facts, the two parts (unit + artisans), heritage prints, where your money goes, story, exhibitions, app teaser |
 | `collections.html` | In-house range (women / men / girls / boys / pets), prints and weaves, seasonal collection, filterable product grid |
 | `artisans.html` | Home-based women artisans: what they make, how it works, filterable pieces, artisan call-out |

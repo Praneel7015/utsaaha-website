@@ -3,6 +3,7 @@
   const LINKS = [
     { href: `${siteRoot}/`, page: "home", label: "Home" },
     { href: `${siteRoot}/collections/`, page: "collections", label: "Collections" },
+    { href: `${siteRoot}/apps/`, page: "apps", label: "Apps" },
     { href: `${siteRoot}/artisans/`, page: "artisans", label: "Artisans" },
     { href: `${siteRoot}/our-cause/`, page: "our-cause", label: "Our Cause" },
     { href: `${siteRoot}/exhibitions/`, page: "exhibitions", label: "Exhibitions" },
