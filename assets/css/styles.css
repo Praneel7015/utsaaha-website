@@ -2284,3 +2284,9 @@ footer h2 {
     transform: none;
   }
 }
+
+/* Product imagery links open the Utsaaha Lifestyle app. */
+.p-image-link { display: block; color: inherit; }
+.p-image-link:focus-visible { outline: 3px solid var(--magenta, #b0186a); outline-offset: 3px; }
+.product-app-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; color: var(--magenta, #b0186a); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.product-app-link:hover { color: var(--maroon, #7a1631); }

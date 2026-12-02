@@ -56,13 +56,13 @@ Everything marked PLACEHOLDER must be replaced before going live. `check_site.py
 - [ ] **Domain:** replace `https://utsaaha.example` everywhere (canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`)
 - [ ] **Contact details:** `assets/js/footer.js` (`CONTACT`), `contact.html`, JSON-LD in `index.html`
 - [ ] **Contact form:** set the real email in the `action` of `contact.html` and add `data-route-email="true"` to the form, then send one test message to activate FormSubmit
-- [x] **Photos:** client-supplied product photos are stored in `assets/img/products/` and used across the clothing catalogue and relevant story sections
+- [x] **Photos:** client-supplied product photos are stored in `assets/img/products/`; the 1 Dec 2026 batch is mapped in `assets/img/products/PHOTO-SOURCES.md`, with catalogue cards linking to the Android app
 - [ ] **Products:** add prices and the full catalogue once the app catalogue is confirmed
 - [ ] **Exhibitions:** add real dates and venues in `exhibitions.html`
 - [ ] **Season:** name this season's print or weave in `collections.html`
 - [ ] **Social links:** fill the `#` links in `footer.js` and `sameAs` in the JSON-LD
 - [ ] **Sister site:** set `GOOD_FOOD_LAB_URL` in `footer.js` to the Good Food Lab's real domain
-- [ ] **App:** once live, add Play Store / App Store links to the app sections
+- [x] **App:** Android app link is live and wired to collection photos and app CTAs
 - [x] **Logo:** client-provided logo background removed and cleaned logo wired into the shared navigation and footer
 - [ ] Update `lastmod` in `sitemap.xml`, submit it in Google Search Console
 - [ ] Footer credit "Made by Praneel S" still in place

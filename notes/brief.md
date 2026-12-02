@@ -12,7 +12,7 @@ Decision-maker on scope, pricing and timeline: **Prasanna sir**.
 1. **Utsaaha Lifestyle**: **priority, build first**
 2. **Utsaaha – The Good Food Lab**: after Lifestyle
 
-Each is the landing page for its own app (apps not live yet). Images and a write-up of the venture are promised by **29 Oct**. The client asked us to say how much time we need.
+Each is a landing page for its own app. The Utsaaha Lifestyle Android app is now available; its Play Store link is wired into the Lifestyle site. The client supplied a new apparel photo batch on 2 Dec 2026.
 
 ## Decisions (Praneel, 28 Oct)
 1. **Spelling: "Utsaaha"** (double a), as in the client's message. Used everywhere: wordmark, titles, copy, share image.
@@ -64,7 +64,7 @@ Each is the landing page for its own app (apps not live yet). Images and a write
 ## Status (28 Oct 2026)
 - Single-site placeholder build is done and tested, and on GitHub (`Praneel7015/utsaha-website`, private)
 - **Lifestyle site restructured (28 Oct):** Home, Collections, Artisans, Our Cause, Exhibitions, Contact, 404, using the voice-note content and all decisions above. Good Food Lab content removed. SEO updated (Sankalp as `parentOrganization`), placeholder art regenerated, "Made by Praneel S" credit added. Checks and desktop/phone tests pass.
-- Still placeholder: photos, product list, this season's print, contact details, domain, app links
+- Product categories, fabric details, product names, sizes and the current season remain to be confirmed against the in-app catalogue; imagery now uses the client-supplied 1 Dec 2026 batch
 - **Good Food Lab built (31 Oct)** as a placeholder site in `../utsaaha-good-food-lab` (its own repo), from this site's structure with a chilli/turmeric accent; both footers link to each other. Its specifics are in `../utsaaha-good-food-lab/notes/brief.md`.
 - Next: swap in the client's images and write-ups when they arrive (promised 29 Oct, not received by 31 Oct)
 

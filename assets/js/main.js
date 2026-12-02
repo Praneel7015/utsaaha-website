@@ -90,7 +90,7 @@
     const noResults = qs("#noResults");
     const buttons = qsa(".fbtn");
     const emptyMessages = {
-      boys: "The boys' collection is coming soon. Check back for new pieces.",
+      boys: "No boys’ styles are shown in this website preview yet. Browse the app for the full catalogue.",
       default: "Nothing here yet. New pieces are on their way.",
     };
 
