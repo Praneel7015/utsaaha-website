@@ -13,8 +13,8 @@ Project brief, call notes and client messages: [`notes/brief.md`](notes/brief.md
 | File | Page |
 |---|---|
 | `apps/index.html` | Google Play links for customer, delivery partner, and seller apps |
-| `index.html` | Home: hero, facts, the two parts (unit + artisans), heritage prints, where your money goes, story, exhibitions, app teaser |
-| `collections.html` | In-house range (women / men / girls / boys / pets), prints and weaves, seasonal collection, filterable product grid |
+| `index.html` | Home: hero, curated photo picks, category shortcuts, facts, brand story, exhibitions, app links |
+| `collections/index.html` | Current photo catalogue (women / girls / men), heritage prints, seasonal collection, filterable product grid |
 | `artisans.html` | Home-based women artisans: what they make, how it works, filterable pieces, artisan call-out |
 | `our-cause.html` | Fabric and heritage, the women at the unit, two children's education through Sankalp |
 | `exhibitions.html` | What to expect, upcoming exhibitions (2–4 a month), host one |
