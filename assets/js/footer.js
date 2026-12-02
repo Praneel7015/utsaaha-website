@@ -57,7 +57,10 @@
       <div class="ft-col">
         <h2>Shop</h2>
         <ul class="ft-links">
-          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Browse and shop in the app ↗</a></li>
+          <li><a href="${siteRoot}/apps/">All Utsaaha apps</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Customer app ↗</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.delivery" target="_blank" rel="noopener noreferrer">Delivery partner app ↗</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.seller" target="_blank" rel="noopener noreferrer">Seller app ↗</a></li>
           <li><a href="${siteRoot}/collections/#range">Women's Kurtis</a></li>
           <li><a href="${siteRoot}/collections/#range">Men's Kurtas</a></li>
           <li><a href="${siteRoot}/collections/#range">Girls' Wear</a></li>
