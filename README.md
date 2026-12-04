@@ -55,8 +55,8 @@ python3 tools/check_site.py --launch   # also fails on any placeholder left behi
 Everything marked PLACEHOLDER must be replaced before going live. `check_site.py --launch` lists what's left.
 
 - [ ] **Domain:** replace `https://utsaaha.example` everywhere (canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`)
-- [ ] **Contact details:** `assets/js/footer.js` (`CONTACT`), `contact.html`, JSON-LD in `index.html`
-- [ ] **Contact form:** set the real email in the `action` of `contact.html` and add `data-route-email="true"` to the form, then send one test message to activate FormSubmit
+- [x] **Contact details:** phone, WhatsApp and email supplied by the client are set in the footer, contact page and JSON-LD
+- [x] **Contact form recipient:** routes submissions to the supplied email through FormSubmit
 - [x] **Photos:** client-supplied product photos are stored in `assets/img/products/`; the 1 Dec 2026 batch is mapped in `assets/img/products/PHOTO-SOURCES.md`, with catalogue cards linking to the Android app
 - [ ] **Products:** add prices and the full catalogue once the app catalogue is confirmed
 - [ ] **Exhibitions:** add real dates and venues in `exhibitions.html`

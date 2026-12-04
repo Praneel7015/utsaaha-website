@@ -1,12 +1,10 @@
 (() => {
   const siteRoot = location.hostname === "praneel7015.github.io" ? "/utsaaha-website" : "";
-  // PLACEHOLDER contact details: replace once the client confirms them.
-  // Also update /contact/ and the JSON-LD in /.
   const CONTACT = {
-    email: "hello@utsaaha.example",
-    phone: "+91 90000 00000",
-    phoneHref: "+919000000000",
-    whatsapp: "919000000000",
+    email: "sanmargaha@gmail.com",
+    phone: "+91 99023 16289",
+    phoneHref: "+919902316289",
+    whatsapp: "919902316289",
     city: "Bengaluru, Karnataka",
   };
 
