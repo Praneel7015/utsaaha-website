@@ -105,28 +105,64 @@ def mandala_svg(color, stroke=0.9):
     )
 
 
-def tile_svg(color, opacity):
-    """A 120px repeating tile: one small rosette in the middle, quarters at the corners."""
-    def rosette(cx, cy):
-        g = "".join(
-            [
-                petals(0, 5, 20, 8, round_tip=True),
-                petals(0, 5, 15, 8, offset=pi / 8, width=0.5),
-                ring(0, 5),
-                '<circle r="1.6" fill="currentColor" stroke="none"/>',
-            ]
-        )
-        return f'<g transform="translate({cx} {cy})">{g}</g>'
+TILE = 160
 
-    corners = "".join(rosette(x, y) for x in (0, 120) for y in (0, 120))
-    diamond = "".join(
-        f'<path d="M{x} {y - 6} L{x + 4} {y} L{x} {y + 6} L{x - 4} {y} Z" fill="currentColor" fill-opacity="0.35"/>'
-        for x, y in ((60, 0), (0, 60), (120, 60), (60, 120))
-    )
+
+def tile_svg(color, opacity):
+    """A 160px block-print repeat taken from the prints on Utsaaha's own garments
+    (no flowers): an ikat-style diamond lattice, a chakra roundel like the maroon
+    motif kurti in each diamond, a paisley buta like the blue motif kurti in the
+    alternate diamond, and Bandhani dot clusters on the lattice."""
+    t, h = TILE, TILE // 2
+
+    # Ikat lattice: each diamond edge drawn as a double line, overshooting the
+    # tile a little so neighbouring tiles join without a seam.
+    e = 6
+    lattice = []
+    for off in (-2.5, 2.5):
+        lattice.append(
+            f'<path d="M{-e} {h + e + off} L{h + e} {-e + off} '  # x + y = h
+            f'M{h - e} {t + e + off} L{t + e} {h - e + off} '  # x + y = 3h
+            f'M{-e} {h - e + off} L{h + e} {t + e + off} '  # y - x = h
+            f'M{h - e} {-e + off} L{t + e} {h + e + off}"/>'  # x - y = h
+        )
+
+    def roundel(cx, cy):
+        """Chakra medallion: rings, a dotted band and short spokes, as block-printed."""
+        g = [ring(0, 22, ' stroke-width="1.6"'), ring(0, 18), ring(0, 9, ' stroke-width="1.4"')]
+        g.append(dots(0, 13.5, 12, 1.4))
+        g.append(spokes(0, 19, 22, 24))
+        g.append(spokes(0, 3, 9, 8))
+        g.append('<circle r="2.4" fill="currentColor" stroke="none"/>')
+        return f'<g transform="translate({cx} {cy})">{"".join(g)}</g>'
+
+    def buta(cx, cy):
+        """Paisley (buta): teardrop body with a curled tip, an inner outline and a seed."""
+        body = "M0 22 C-15 22 -21 8 -16 -4 C-11 -15 0 -16 5 -22 C8 -26 7 -31 3 -32 C9 -33 14 -28 13 -21 C12 -12 17 -6 16 4 C15 15 9 22 0 22 Z"
+        inner = "M0 15 C-9 15 -13 7 -10 -1 C-7 -8 0 -9 4 -13 C8 -9 10 -4 10 3 C10 10 6 15 0 15 Z"
+        g = [
+            f'<path d="{body}" stroke-width="1.6"/>',
+            f'<path d="{inner}"/>',
+            '<circle cx="0" cy="4" r="2.6" fill="currentColor" stroke="none"/>',
+            '<circle cx="-5" cy="6" r="1" fill="currentColor" stroke="none"/>',
+            '<circle cx="5" cy="6" r="1" fill="currentColor" stroke="none"/>',
+            '<circle cx="0" cy="-2" r="1" fill="currentColor" stroke="none"/>',
+            '<circle cx="0" cy="10" r="1" fill="currentColor" stroke="none"/>',
+        ]
+        return f'<g transform="translate({cx} {cy}) rotate(-12) scale(0.9)">{"".join(g)}</g>'
+
+    def bandhani(cx, cy):
+        return "".join(
+            f'<circle cx="{cx + dx}" cy="{cy + dy}" r="1.5" fill="currentColor" stroke="none"/>'
+            for dx, dy in ((0, -4), (4, 0), (0, 4), (-4, 0))
+        )
+
+    butas = "".join(buta(x, y) for x in (0, t) for y in (0, t))
+    knots = "".join(bandhani(x, y) for x, y in ((h / 2, h / 2), (t - h / 2, h / 2), (h / 2, t - h / 2), (t - h / 2, t - h / 2)))
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{t}" height="{t}" viewBox="0 0 {t} {t}" fill="none" '
         f'stroke="{color}" stroke-width="1" color="{color}" opacity="{opacity}">'
-        f"{rosette(60, 60)}{corners}{diamond}</svg>\n"
+        f'{"".join(lattice)}{roundel(h, h)}{butas}{knots}</svg>\n'
     )
 
 
@@ -214,8 +250,8 @@ PLACEHOLDERS = {
 def main():
     files = {
         # Page mandalas are CC0 artwork (assets/img/mandala-ornate.svg, mandala-lotus.svg); see CREDITS.md.
-        IMG / "tile-light.svg": tile_svg(MAROON, 0.045),
-        IMG / "tile-dark.svg": tile_svg(GOLD, 0.09),
+        IMG / "tile-light.svg": tile_svg(MAROON, 0.13),
+        IMG / "tile-dark.svg": tile_svg(GOLD, 0.18),
         IMG / "logo-mark.svg": logo_mark_svg(),
         ROOT / "favicon.svg": logo_mark_svg(),
         ROOT / "tools" / "og-image.svg": og_svg(),

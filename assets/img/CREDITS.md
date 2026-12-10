@@ -5,7 +5,6 @@
 | File | Source | Licence | Changes |
 |---|---|---|---|
 | `mandala-ornate.svg` | "Ornamental Mandala", FreeSVG.org (OpenClipart): https://freesvg.org/ornamental-mandala | CC0 1.0 (public domain) | Optimised with Scour (precision 3); removed a fixed 87% opacity style |
-| `mandala-lotus.svg` | "Mandala Line Art", FreeSVG.org (OpenClipart): https://freesvg.org/mandala-line-art | CC0 1.0 (public domain) | Optimised with Scour (precision 4) |
 
 Downloaded 28 Oct 2026. CC0 needs no attribution; this file records the source so the provenance stays clear.
 

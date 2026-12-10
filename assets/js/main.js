@@ -114,8 +114,33 @@
       }
     };
 
+    // Keep the address shareable: /collections/?category=men#products
+    const rememberFilter = (value) => {
+      const url = new URL(globalThis.location.href);
+      if (value === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", value);
+      url.hash = "products";
+      history.replaceState(null, "", url);
+    };
+
     buttons.forEach((button) => {
-      button.addEventListener("click", () => applyFilter(button.dataset.val));
+      button.addEventListener("click", () => {
+        applyFilter(button.dataset.val);
+        rememberFilter(button.dataset.val);
+      });
+    });
+
+    // Collection cards (Women / Men / Girls) open their part of the catalogue on this page.
+    qsa("a[data-category]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const value = link.dataset.category;
+        if (!buttons.some((button) => button.dataset.val === value)) return;
+        event.preventDefault();
+        applyFilter(value);
+        rememberFilter(value);
+        const target = qs("#products");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
 
     const requestedFilter = new URLSearchParams(globalThis.location.search).get("category");

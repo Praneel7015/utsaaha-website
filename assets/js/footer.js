@@ -5,11 +5,11 @@
     phone: "+91 99023 16289",
     phoneHref: "+919902316289",
     whatsapp: "919902316289",
-    city: "Bengaluru, Karnataka",
+    city: "Bengaluru and Dharwad, Karnataka",
   };
 
-  // PLACEHOLDER: the sister site's real domain.
-  const GOOD_FOOD_LAB_URL = "https://goodfoodlab.utsaaha.example/";
+  // Sister brand: utsaaha.com is The Good Food Lab; this site is utsaaha.in.
+  const GOOD_FOOD_LAB_URL = "https://utsaaha.com/";
 
   // Prefilled first message for the floating WhatsApp button.
   const WA_GREETING = "Hello Utsaaha Lifestyle, I'd like to know more.";
@@ -45,8 +45,9 @@
         <h2>Explore</h2>
         <ul class="ft-links">
           <li><a href="${siteRoot}/">Home</a></li>
-          <li><a href="${siteRoot}/artisans/">Our Artisans</a></li>
-          <li><a href="${siteRoot}/our-cause/">Our Cause</a></li>
+          <li><a href="${siteRoot}/collections/">Collections</a></li>
+          <li><a href="${siteRoot}/our-team/">Our Team</a></li>
+          <li><a href="${siteRoot}/our-story/">Our Story</a></li>
           <li><a href="${siteRoot}/exhibitions/">Exhibitions</a></li>
           <li><a href="${siteRoot}/contact/">Contact</a></li>
         </ul>
@@ -55,14 +56,11 @@
       <div class="ft-col">
         <h2>Shop</h2>
         <ul class="ft-links">
-          <li><a href="${siteRoot}/apps/">All Utsaaha apps</a></li>
-          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Customer app ↗</a></li>
-          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.delivery" target="_blank" rel="noopener noreferrer">Delivery partner app ↗</a></li>
-          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.seller" target="_blank" rel="noopener noreferrer">Seller app ↗</a></li>
-          <li><a href="${siteRoot}/collections/#range">Women's Kurtis</a></li>
-          <li><a href="${siteRoot}/collections/#range">Men's Kurtas</a></li>
-          <li><a href="${siteRoot}/collections/#range">Girls' Wear</a></li>
-          <li><a href="${siteRoot}/artisans/#crafts">Artisan Pieces</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in app ↗</a></li>
+          <li><a href="${siteRoot}/collections/?category=women#products">Women's Kurtis</a></li>
+          <li><a href="${siteRoot}/collections/?category=men#products">Men's Kurtas</a></li>
+          <li><a href="${siteRoot}/collections/?category=girls#products">Girls' Wear</a></li>
+          <li><a href="${siteRoot}/our-team/#home-artisans">Home Artisan Pieces</a></li>
         </ul>
       </div>
 
@@ -78,7 +76,7 @@
     </div>
 
     <div class="ft-sister">
-      <p>Our sister brand <a href="${GOOD_FOOD_LAB_URL}" target="_blank" rel="noopener">Utsaaha – The Good Food Lab</a>: home-made chutney pudis, papads and more from women home makers.</p>
+      <p>Our sister brand <a href="${GOOD_FOOD_LAB_URL}" target="_blank" rel="noopener">Utsaaha – The Good Food Lab</a> at utsaaha.com: home-made chutney pudis, papads and more from women home makers.</p>
     </div>
 
     <div class="ft-bottom">
