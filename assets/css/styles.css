@@ -63,7 +63,7 @@ body {
   color: var(--text);
   background-color: var(--ivory);
   background-image: url("../img/tile-light.svg");
-  background-size: 120px 120px;
+  background-size: 420px 420px;
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -391,9 +391,9 @@ section {
   width: clamp(380px, 48vw, 640px);
   aspect-ratio: 1;
   background-color: var(--maroon);
-  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
-  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
-  opacity: 0.07;
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  opacity: 0.1;
   pointer-events: none;
 }
 
@@ -420,7 +420,7 @@ section {
     radial-gradient(ellipse 70% 70% at 88% 0%, rgba(176, 24, 106, 0.42), transparent 62%),
     radial-gradient(ellipse 50% 60% at 0% 100%, rgba(122, 22, 49, 0.6), transparent 70%),
     url("../img/tile-dark.svg");
-  background-size: auto, auto, 120px 120px;
+  background-size: auto, auto, 420px 420px;
   color: var(--ivory);
   overflow: clip;
 }
@@ -456,11 +456,11 @@ section {
   opacity: 0.14;
 }
 
-/* Rose band: a lighter alternate background. */
+/* Rose band: a lighter alternate background, with the paisley print. */
 .band-rose {
   background-color: var(--rose-pale);
-  background-image: url("../img/tile-light.svg");
-  background-size: 120px 120px;
+  background-image: url("../img/tile-light-alt.svg");
+  background-size: 420px 420px;
   border-block: 1px solid var(--border);
 }
 
@@ -657,7 +657,7 @@ nav {
   z-index: 1400;
   background-color: var(--ivory);
   background-image: url("../img/tile-light.svg");
-  background-size: 120px 120px;
+  background-size: 420px 420px;
   padding: 28px 24px;
   overflow-y: auto;
   transform: translateX(105%);
@@ -713,8 +713,8 @@ nav {
   width: 560px;
   aspect-ratio: 1;
   background-color: var(--maroon);
-  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
-  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
   opacity: 0.06;
   pointer-events: none;
 }
@@ -772,29 +772,6 @@ nav {
   outline: 1px solid var(--border);
 }
 
-.image-collage {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 5px;
-  padding: 5px;
-  background: var(--ivory);
-}
-
-.image-collage img {
-  min-width: 0;
-  object-fit: contain !important;
-  background: var(--sand);
-}
-
-.image-collage img:first-child {
-  height: 100%;
-}
-
-.image-collage img + img {
-  height: 72%;
-  align-self: end;
-}
-
 .feature-collage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -807,8 +784,8 @@ nav {
   width: 100%;
   height: 100%;
   min-width: 0;
-  object-fit: contain;
-  background: var(--ivory);
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Sits under the arch, never over the photo. */
@@ -980,8 +957,8 @@ nav {
   width: 240px;
   aspect-ratio: 1;
   background-color: var(--magenta);
-  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
-  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
   opacity: 0.08;
   transition: transform 1.2s ease;
   pointer-events: none;
@@ -1124,36 +1101,8 @@ nav {
   object-position: center 12%;
 }
 
-body[data-page="home"] .arch img,
-body[data-page="home"] .split-media .frame img {
-  object-fit: contain;
-  background: var(--sand);
-}
-
-.soft-fill {
-  position: relative;
-  isolation: isolate;
-  background: var(--sand) var(--frame-image) center / cover no-repeat;
-}
-
-.soft-fill::before {
-  content: "";
-  position: absolute;
-  inset: -18px;
-  z-index: -1;
-  background: inherit;
-  filter: blur(18px);
-  opacity: 0.38;
-  transform: scale(1.06);
-}
-
 .hero-image {
   overflow: hidden;
-}
-
-.hero-image::before {
-  filter: blur(24px);
-  opacity: 0.62;
 }
 
 .hero-image img {
@@ -1232,8 +1181,8 @@ body[data-page="home"] .split-media .frame img {
   width: 220px;
   aspect-ratio: 1;
   background-color: var(--magenta);
-  -webkit-mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
-  mask: url("../img/mandala-lotus.svg") center / contain no-repeat;
+  -webkit-mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
+  mask: url("../img/mandala-ornate.svg") center / contain no-repeat;
   opacity: 0.08;
   pointer-events: none;
 }
@@ -1319,7 +1268,7 @@ body[data-page="home"] .split-media .frame img {
   place-items: center;
   background:
     linear-gradient(135deg, rgba(122, 22, 49, 0.9), rgba(176, 24, 106, 0.76)),
-    url("../img/tile-dark.svg") center / 120px;
+    url("../img/tile-dark.svg") center / 420px;
   color: var(--ivory);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.65rem;
@@ -1759,8 +1708,8 @@ footer {
   background-color: var(--maroon-deep);
   background-image:
     radial-gradient(ellipse 60% 80% at 100% 0%, rgba(176, 24, 106, 0.3), transparent 60%),
-    url("../img/tile-dark.svg");
-  background-size: auto, 120px 120px;
+    url("../img/tile-dark-alt.svg");
+  background-size: auto, 420px 420px;
   color: rgba(253, 247, 240, 0.78);
   border-top: 1px solid rgba(212, 162, 76, 0.3);
   overflow: clip;
@@ -2369,73 +2318,299 @@ footer h2 {
 .product-app-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; color: var(--magenta, #b0186a); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .product-app-link:hover { color: var(--maroon, #7a1631); }
 
-/* App directory */
-.app-grid {
+/* ─── Photo framing ─────────────────────────────────────────────────── */
+/*
+ * Every catalogue photo is 2:3 (1024×1536), a full-length shot with the
+ * model's head near the top. Frames that hold one use the same 2:3 shape,
+ * so the whole photo shows: no head is ever cut off and there are no side bands.
+ */
+.p-card img,
+.c-card .arch,
+.v-card .arch,
+.hero-visual .arch,
+.split-media .frame.portrait {
+  aspect-ratio: 2 / 3;
+}
+
+.p-card img,
+.arch img,
+.split-media .frame img {
+  object-position: center top;
+}
+
+.hero-visual .arch {
+  width: min(100%, 400px);
+}
+
+.split-media .frame.portrait {
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+
+/* Links and <picture> wrappers pass the frame's height down to the image. */
+.arch > .p-image-link,
+.arch > picture,
+.arch > .p-image-link > picture,
+.frame > .p-image-link,
+.frame > picture,
+.frame > .p-image-link > picture,
+.feature-collage > .p-image-link,
+.feature-collage picture {
+  display: block;
+  height: 100%;
+}
+
+.arch img,
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Two 2:3 photos side by side fill a 4:3 frame exactly. */
+.feature-collage {
+  aspect-ratio: 4 / 3;
+}
+
+/* Illustrations (assets/img/story) are close to 5:4. */
+.split-media .frame:not(.portrait) {
+  aspect-ratio: 5 / 4;
+}
+
+.c-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.c-card h3 a:hover,
+.c-card h3 a:focus-visible {
+  color: var(--magenta);
+}
+
+.info-list div > span {
+  display: block;
+}
+
+/* ─── "Shop in app" button: a gentle bob so it catches the eye ──────── */
+.cta-bob {
+  animation: cta-bob 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cta-bob:hover,
+.cta-bob:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes cta-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(78, 11, 31, 0.18);
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 16px rgba(78, 11, 31, 0.22);
+  }
+}
+
+/* ─── Our Team ──────────────────────────────────────────────────────── */
+.team-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: clamp(18px, 2.4vw, 28px);
   margin-top: 42px;
 }
 
-.app-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 290px;
-  padding: clamp(24px, 3vw, 34px);
+.team-lead {
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+}
+
+.team-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.team-one {
+  grid-template-columns: minmax(0, 320px);
+  justify-content: center;
+}
+
+.team-home {
+  grid-template-columns: repeat(auto-fit, minmax(0, 260px));
+  margin-top: 56px;
+}
+
+.member {
+  padding: 12px 12px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.88);
+  background: #fff;
   box-shadow: var(--shadow-sm);
+  text-align: center;
   transition: var(--ease);
 }
 
-.app-card:hover {
+.member:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
 
-.app-role {
-  display: inline-flex;
-  margin-bottom: 15px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--rose-pale);
+.member img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: var(--sand);
+}
+
+.member h3 {
+  margin-top: 16px;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+}
+
+.member .role {
+  display: block;
+  margin-top: 4px;
   color: var(--magenta-dark);
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.app-card h3 {
-  margin-bottom: 12px;
-  font-size: clamp(1.5rem, 2vw, 1.85rem);
-}
-
-.app-card p {
-  margin-bottom: 24px;
+.member .place {
+  display: block;
   color: var(--muted);
+  font-size: 0.84rem;
 }
 
-.app-card .btn {
-  margin-top: auto;
+/* ─── Past exhibitions ──────────────────────────────────────────────── */
+.sale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 40px;
 }
 
-@media (max-width: 920px) {
-  .app-grid {
-    grid-template-columns: 1fr;
-    max-width: 620px;
-    margin-inline: auto;
+.sale-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.sale-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.sale-card figcaption {
+  padding: 14px 16px 16px;
+}
+
+.sale-card strong {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--maroon);
+}
+
+.sale-card span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1100px) {
+  .team-five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .team-lead,
+  .team-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .app-card {
-    min-height: 0;
+  .team-one,
+  .team-home {
+    grid-template-columns: minmax(0, 240px);
+  }
+
+  .member {
+    padding: 8px 8px 14px;
+  }
+
+  /* An odd one out sits centred under the pair above it. */
+  .team-five .member:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-card:hover {
+  .cta-bob {
+    animation: none;
+  }
+
+  .member:hover {
+    transform: none;
+  }
+}
+
+/* ─── Heritage print swatches (collections) ─────────────────────────── */
+.heritage .pillar {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 22px;
+}
+
+.heritage .pillar > :not(.swatch) {
+  margin-inline: 12px;
+}
+
+.swatch {
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1px solid rgba(212, 162, 76, 0.35);
+  aspect-ratio: 4 / 3;
+  background: var(--maroon-dark);
+}
+
+.swatch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.heritage .pillar:hover .swatch img {
+  transform: scale(1.06);
+}
+
+.band-dark .swatch-credit {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.72rem;
+  color: rgba(253, 247, 240, 0.5);
+}
+
+.band-dark .swatch-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heritage .pillar:hover .swatch img {
     transform: none;
   }
 }

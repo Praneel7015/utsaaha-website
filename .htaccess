@@ -1,6 +1,13 @@
 # Apache / cPanel hosting. Ignored by other hosts.
 ErrorDocument 404 /404.html
 
+# Pages renamed or removed on 10 Dec 2026: keep old links working.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/artisans/?$ /our-team/
+  RedirectMatch 301 ^/our-cause/?$ /our-story/
+  RedirectMatch 301 ^/apps/?$ /
+</IfModule>
+
 # Serve fonts, SVG and the manifest with the right types.
 AddType font/woff2 .woff2
 AddType image/svg+xml .svg

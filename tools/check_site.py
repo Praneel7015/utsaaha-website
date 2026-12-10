@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / route / "index.html" for route in ("apps", "artisans", "collections", "contact", "exhibitions", "our-cause"))])
+PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / route / "index.html" for route in ("collections", "contact", "exhibitions", "our-story", "our-team"))])
 PLACEHOLDER_MARKERS = ["utsaaha.example", "90000 00000", "9000000000", "placeholders/"]
 
 

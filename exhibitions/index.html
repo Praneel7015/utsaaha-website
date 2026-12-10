@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Exhibitions | Utsaaha Lifestyle in Your Apartment Community</title>
   <meta name="description" content="Utsaaha Lifestyle holds two to four exhibitions every month at venues and apartment communities. See upcoming dates or invite us to yours." />
-  <link rel="canonical" href="https://utsaaha.example/exhibitions/" />
+  <link rel="canonical" href="https://utsaaha.in/exhibitions/" />
   <meta name="theme-color" content="#7a1631" />
 
   <meta property="og:type" content="website" />
@@ -13,8 +13,8 @@
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Utsaaha Exhibitions | Meet us in your neighbourhood" />
   <meta property="og:description" content="Two to four exhibitions every month. Feel the fabric, try the fit and meet the women behind Utsaaha." />
-  <meta property="og:url" content="https://utsaaha.example/exhibitions/" />
-  <meta property="og:image" content="https://utsaaha.example/assets/img/og-image.png" />
+  <meta property="og:url" content="https://utsaaha.in/exhibitions/" />
+  <meta property="og:image" content="https://utsaaha.in/assets/img/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Utsaaha Lifestyle: Handmade with heart. Bought with purpose." />
@@ -34,14 +34,15 @@
   <script src="../assets/js/navigation.js" defer></script>
   <script src="../assets/js/footer.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/past-sales.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://utsaaha.example/" },
-      { "@type": "ListItem", "position": 2, "name": "Exhibitions", "item": "https://utsaaha.example/exhibitions/" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://utsaaha.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Exhibitions", "item": "https://utsaaha.in/exhibitions/" }
     ]
   }
   </script>
@@ -72,7 +73,7 @@
         <div class="split">
           <div class="split-media rv">
             <div class="frame">
-              <a class="p-image-link" href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer" aria-label="View this collection in the Utsaaha app"><picture><source srcset="../assets/img/products/women-10.webp" type="image/webp" /><img src="../assets/img/products/women-10.jpg" alt="A black tunic with colorful front detailing from Utsaaha" width="1024" height="1536" loading="lazy" /></picture></a>
+              <picture><source srcset="../assets/img/story/exhibition.webp" type="image/webp" /><img src="../assets/img/story/exhibition.jpg" alt="Illustration of shoppers browsing block-printed kurtis and bags at an Utsaaha exhibition" width="890" height="660" loading="lazy" /></picture>
             </div>
           </div>
           <div class="split-text rv d2">
@@ -128,6 +129,19 @@
       </div>
     </section>
 
+    <!-- Past exhibitions: filled from assets/js/past-sales.js; hidden until it has entries. -->
+    <section class="sp deco-l" id="past-sales" hidden>
+      <div class="container">
+        <div class="sh rv">
+          <div class="divider" aria-hidden="true"><span></span></div>
+          <div class="tag">Where we have been</div>
+          <h2><span data-sale-count></span> exhibitions <em>and counting</em></h2>
+          <p>Thank you to every apartment community and venue that has welcomed Utsaaha Lifestyle.</p>
+        </div>
+        <div class="sale-grid" id="pastSales"></div>
+      </div>
+    </section>
+
     <section class="cta-band band-dark sp">
       <div class="wheel" aria-hidden="true"></div>
       <div class="container rv">
@@ -136,7 +150,7 @@
         <p>Part of an apartment association or residents' group? Invite us. We bring the whole exhibition, and your neighbours get to shop with purpose.</p>
         <div class="btn-row">
           <a class="btn btn-w" href="../contact/?topic=exhibition">Invite us</a>
-          <a class="btn btn-ghost" href="../our-cause/">Why it matters</a>
+          <a class="btn btn-ghost" href="../our-story/">Why it matters</a>
         </div>
       </div>
     </section>

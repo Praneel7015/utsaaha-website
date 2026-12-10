@@ -105,29 +105,103 @@ def mandala_svg(color, stroke=0.9):
     )
 
 
-def tile_svg(color, opacity):
-    """A 120px repeating tile: one small rosette in the middle, quarters at the corners."""
-    def rosette(cx, cy):
-        g = "".join(
-            [
-                petals(0, 5, 20, 8, round_tip=True),
-                petals(0, 5, 15, 8, offset=pi / 8, width=0.5),
-                ring(0, 5),
-                '<circle r="1.6" fill="currentColor" stroke="none"/>',
-            ]
-        )
-        return f'<g transform="translate({cx} {cy})">{g}</g>'
+TILE = 420
+STITCH = ' stroke-dasharray="3.2 2.4" stroke-linecap="round"'  # kantha running stitch
 
-    corners = "".join(rosette(x, y) for x in (0, 120) for y in (0, 120))
-    diamond = "".join(
-        f'<path d="M{x} {y - 6} L{x + 4} {y} L{x} {y + 6} L{x - 4} {y} Z" fill="currentColor" fill-opacity="0.35"/>'
-        for x, y in ((60, 0), (0, 60), (120, 60), (60, 120))
-    )
+
+def roundel(stitch=False):
+    """Chakra medallion (a small mandala), as on the maroon motif kurti."""
+    st = STITCH if stitch else ""
+    g = [ring(0, 22, f' stroke-width="1.6"{st}'), ring(0, 18), ring(0, 9, ' stroke-width="1.4"')]
+    g.append(dots(0, 13.5, 12, 1.4))
+    g.append(spokes(0, 19, 22, 24))
+    g.append(spokes(0, 3, 9, 8))
+    g.append('<circle r="2.4" fill="currentColor" stroke="none"/>')
+    return "".join(g)
+
+
+def buta(stitch=False):
+    """Paisley (buta) with a curled tip, as on the blue motif kurti."""
+    st = STITCH if stitch else ""
+    body = "M0 22 C-15 22 -21 8 -16 -4 C-11 -15 0 -16 5 -22 C8 -26 7 -31 3 -32 C9 -33 14 -28 13 -21 C12 -12 17 -6 16 4 C15 15 9 22 0 22 Z"
+    inner = "M0 15 C-9 15 -13 7 -10 -1 C-7 -8 0 -9 4 -13 C8 -9 10 -4 10 3 C10 10 6 15 0 15 Z"
+    return "".join([
+        f'<path d="{body}" stroke-width="1.6"{st}/>',
+        f'<path d="{inner}"/>',
+        '<circle cx="0" cy="4" r="2.6" fill="currentColor" stroke="none"/>',
+        '<circle cx="-5" cy="6" r="1" fill="currentColor" stroke="none"/>',
+        '<circle cx="5" cy="6" r="1" fill="currentColor" stroke="none"/>',
+        '<circle cx="0" cy="-2" r="1" fill="currentColor" stroke="none"/>',
+        '<circle cx="0" cy="10" r="1" fill="currentColor" stroke="none"/>',
+    ])
+
+
+def ajrak_star(stitch=False):
+    """Ajrak eight-point star: two squares turned 45 degrees, a ring and a seed."""
+    st = STITCH if stitch else ""
+    sq = "M-15 -15 L15 -15 L15 15 L-15 15 Z"
+    return "".join([
+        f'<path d="{sq}" stroke-width="1.5"{st}/>',
+        f'<path d="{sq}" transform="rotate(45)" stroke-width="1.5"{st}/>',
+        ring(0, 9),
+        dots(0, 5, 8, 0.9),
+        '<circle r="2" fill="currentColor" stroke="none"/>',
+    ])
+
+
+def bandhani(stitch=False):
+    """Bandhani: tie-dye dots in two rings around a centre dot."""
+    return dots(0, 7, 8, 1.6) + dots(0, 14, 14, 1.3, pi / 14) + '<circle r="2.2" fill="currentColor" stroke="none"/>'
+
+
+def lozenge(stitch=False):
+    """A single ikat lozenge with a stepped inner diamond and dots at the tips."""
+    st = STITCH if stitch else ""
+    return "".join([
+        f'<path d="M0 -24 L14 0 L0 24 L-14 0 Z" stroke-width="1.5"{st}/>',
+        '<path d="M0 -14 L4 -10 L8 0 L4 10 L0 14 L-4 10 L-8 0 L-4 -10 Z"/>',
+        '<circle r="2.2" fill="currentColor" stroke="none"/>',
+        '<circle cy="-29" r="1.4" fill="currentColor" stroke="none"/><circle cy="29" r="1.4" fill="currentColor" stroke="none"/>',
+    ])
+
+
+def scatter_tile(color, opacity, mix, seed):
+    """A 420px repeat that reads like hand block printing, not wallpaper:
+    about ten motifs from Utsaaha's garments (no flowers), scattered with
+    varied size and angle, some worked as running stitch. Spacing is checked
+    across the tile edges and motifs that cross an edge are drawn again on the
+    far side, so the repeat is seamless."""
+    import random
+    rnd = random.Random(seed)
+    t, gap = TILE, 112
+    pts = []
+    for _ in range(4000):
+        if len(pts) >= 11:
+            break
+        x, y = rnd.uniform(0, t), rnd.uniform(0, t)
+        if all(min(abs(x - a), t - abs(x - a)) ** 2 + min(abs(y - b), t - abs(y - b)) ** 2 >= gap * gap for a, b in pts):
+            pts.append((x, y))
+    out = []
+    for i, (x, y) in enumerate(pts):
+        motif = mix[i % len(mix)]
+        size = rnd.uniform(0.75, 1.15)
+        angle = rnd.uniform(-25, 25) if motif in (buta, lozenge) else rnd.uniform(0, 45)
+        if motif in (lozenge, ajrak_star):
+            angle = 0  # diamonds and the Ajrak star sit straight
+        body = motif(stitch=rnd.random() < 0.4)
+        for dx in (-t, 0, t):
+            for dy in (-t, 0, t):
+                if -40 < x + dx < t + 40 and -40 < y + dy < t + 40:
+                    out.append(f'<g transform="translate({x + dx:.1f} {y + dy:.1f}) rotate({angle:.0f}) scale({size:.2f})">{body}</g>')
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" '
-        f'stroke="{color}" stroke-width="1" color="{color}" opacity="{opacity}">'
-        f"{rosette(60, 60)}{corners}{diamond}</svg>\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{t}" height="{t}" viewBox="0 0 {t} {t}" fill="none" '
+        f'stroke="{color}" stroke-width="1" color="{color}" opacity="{opacity}">{"".join(out)}</svg>\n'
     )
+
+
+# Plain sections lean on round motifs; rose bands and the footer on butas and lozenges.
+MIX_A = [roundel, ajrak_star, buta, bandhani, roundel, lozenge]
+MIX_B = [buta, lozenge, bandhani, buta, ajrak_star, roundel]
 
 
 def logo_mark_svg():
@@ -214,8 +288,11 @@ PLACEHOLDERS = {
 def main():
     files = {
         # Page mandalas are CC0 artwork (assets/img/mandala-ornate.svg, mandala-lotus.svg); see CREDITS.md.
-        IMG / "tile-light.svg": tile_svg(MAROON, 0.045),
-        IMG / "tile-dark.svg": tile_svg(GOLD, 0.09),
+        # Background prints: two scattered mixes that alternate between sections.
+        IMG / "tile-light.svg": scatter_tile(MAROON, 0.09, MIX_A, 7),
+        IMG / "tile-light-alt.svg": scatter_tile(MAROON, 0.09, MIX_B, 11),
+        IMG / "tile-dark.svg": scatter_tile(GOLD, 0.13, MIX_A, 7),
+        IMG / "tile-dark-alt.svg": scatter_tile(GOLD, 0.13, MIX_B, 11),
         IMG / "logo-mark.svg": logo_mark_svg(),
         ROOT / "favicon.svg": logo_mark_svg(),
         ROOT / "tools" / "og-image.svg": og_svg(),
