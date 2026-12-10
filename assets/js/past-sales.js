@@ -8,13 +8,14 @@
  *    hosting has pulled the change.
  *
  * 2. A Google Sheet, for instant updates with no upload at all. Make a sheet
- *    with the columns  venue | city | date | photo  (date as YYYY-MM-DD,
- *    photo optional), then File > Share > Publish to web > CSV, and paste
- *    that link below. Every visitor then gets the sheet's current rows; the
+ *    with the columns  venue | city | date | photo  (only venue is needed),
+ *    then File > Share > Publish to web > that tab > CSV, and paste the link
+ *    below. Every visitor then gets the sheet's current rows; the
  *    JSON file is used only if the sheet cannot be reached.
  *
  * A photo is a file name in assets/img/exhibitions/ without the extension
- * (a .jpg about 1200px wide; a .webp with the same name is used if present).
+ * (a .jpg about 1200px wide; a .webp with the same name is used if present),
+ * or a full https:// link to an image.
  * The HTML also carries a copy of the list, written by tools/build_partials.py,
  * so search engines see it and it shows even before this script runs.
  */
@@ -28,16 +29,30 @@
 
   const esc = (text = "") =>
     String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const formatDate = (iso) => {
-    const d = new Date(`${iso}T00:00:00`);
-    return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+  // Dates as typed in a sheet: 2026-12-20, 20/12/2026, 20-12-2026 (day first, as in
+  // India), or any text such as "December 2026", which is shown as it is.
+  const formatDate = (value) => {
+    const text = String(value).trim();
+    let m = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    let y, mo;
+    if (m) [, y, mo] = m;
+    else if ((m = text.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/))) [, , mo, y] = m;
+    if (!y || mo < 1 || mo > 12) return text;
+    return new Date(+y, mo - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
   };
+
+  // A photo is a file name in assets/img/exhibitions/ or a full https:// image link.
+  const photoSources = (photo) =>
+    /^https?:\/\//.test(photo)
+      ? { webp: "", jpg: photo }
+      : { webp: `${photoUrl(photo)}.webp`, jpg: `${photoUrl(photo)}.jpg` };
 
   // Keep in step with render_past_exhibitions() in tools/build_partials.py.
   const card = (sale) => {
     const meta = [sale.city, sale.date && formatDate(sale.date)].filter(Boolean).map(esc).join(" · ");
-    const photo = sale.photo
-      ? `<picture><source srcset="${photoUrl(sale.photo)}.webp" type="image/webp" /><img src="${photoUrl(sale.photo)}.jpg" alt="Utsaaha exhibition at ${esc(sale.venue)}" width="1200" height="900" loading="lazy" /></picture>`
+    const src = sale.photo && photoSources(sale.photo);
+    const photo = src
+      ? `<picture>${src.webp ? `<source srcset="${esc(src.webp)}" type="image/webp" />` : ""}<img src="${esc(src.jpg)}" alt="Utsaaha exhibition at ${esc(sale.venue)}" width="1200" height="900" loading="lazy" /></picture>`
       : "";
     return `<li class="venue${photo ? " has-photo" : ""}">${photo}<strong>${esc(sale.venue)}</strong>${meta ? `<span>${meta}</span>` : ""}</li>`;
   };

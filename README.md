@@ -67,7 +67,7 @@ The "exhibitions conducted so far" on `/exhibitions/` come from one file, `asset
 
 Only `venue` is needed. `date` is YYYY-MM-DD. `photo` is a file name in `assets/img/exhibitions/` without `.jpg`. Keep the commas. The page reads the file every visit, so the change is live as soon as the hosting has the new commit; no rebuild needed (running `tools/build_partials.py` later also writes it into the HTML for search engines).
 
-**For instant updates with no GitHub step:** make a Google Sheet with the columns `venue | city | date | photo`, then File > Share > Publish to web > CSV, and paste that link into `SHEET_CSV_URL` at the top of `assets/js/past-sales.js` (once). After that, whatever is in the sheet shows on the site; the JSON file is the fallback if the sheet can't be reached.
+**For instant updates with no GitHub step:** import the template `utsaaha-assets/exhibitions-sheet/utsaaha-exhibitions.xlsx` into Google Sheets (or make a sheet with the columns `venue | city | date | photo`), then File > Share > Publish to web > CSV, and paste that link into `SHEET_CSV_URL` at the top of `assets/js/past-sales.js` (once). After that, whatever is in the sheet shows on the site; the JSON file is the fallback if the sheet can't be reached.
 
 ## App QR codes
 

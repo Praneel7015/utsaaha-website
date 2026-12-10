@@ -64,6 +64,17 @@ def fingerprint(text: str) -> str:
     return re.sub(r'(href|src)="([^"?]*assets/(?:css|js)/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', stamp, text)
 
 
+def month_year(value: str) -> str:
+    """2026-12-20, 20/12/2026 or 20-12-2026 -> "December 2026"; other text as it is.
+    Keep in step with formatDate() in assets/js/past-sales.js."""
+    text = str(value).strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", text) or re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", text)
+    if not m:
+        return text
+    y, mo = (m.group(1), m.group(2)) if len(m.group(1)) == 4 else (m.group(3), m.group(2))
+    return date(int(y), int(mo), 1).strftime("%B %Y") if 1 <= int(mo) <= 12 else text
+
+
 def render_past_exhibitions(prefix: str) -> tuple[str, int]:
     """The exhibitions list from assets/data/exhibitions.json, as plain HTML.
     Keep in step with card() in assets/js/past-sales.js."""
@@ -72,10 +83,13 @@ def render_past_exhibitions(prefix: str) -> tuple[str, int]:
     for sale in (s for s in data["past"] if s.get("venue")):
         meta = [sale.get("city", "")]
         if sale.get("date"):
-            meta.append(date.fromisoformat(sale["date"]).strftime("%B %Y"))
+            meta.append(month_year(sale["date"]))
         meta_html = " · ".join(escape(m) for m in meta if m)
         photo = ""
-        if sale.get("photo"):
+        if sale.get("photo", "").startswith(("http://", "https://")):
+            photo = (f'<picture><img src="{escape(sale["photo"])}" '
+                     f'alt="Utsaaha exhibition at {escape(sale["venue"])}" width="1200" height="900" loading="lazy" /></picture>')
+        elif sale.get("photo"):
             src = f"{prefix}assets/img/exhibitions/{escape(sale['photo'])}"
             photo = (f'<picture><source srcset="{src}.webp" type="image/webp" /><img src="{src}.jpg" '
                      f'alt="Utsaaha exhibition at {escape(sale["venue"])}" width="1200" height="900" loading="lazy" /></picture>')
