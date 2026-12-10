@@ -1,35 +1,89 @@
-# Apache / cPanel hosting. Ignored by other hosts.
-ErrorDocument 404 /404.html
+# Apache / cPanel hosting (GoDaddy, BigRock, Hostinger...). Ignored by other hosts.
+# Every block is wrapped in <IfModule>, so a host without a module simply skips it.
 
-# Pages renamed or removed on 10 Dec 2026: keep old links working.
+ErrorDocument 404 /404.html
+Options -Indexes
+DirectoryIndex index.html
+
+# ─── HTTPS and one canonical address ─────────────────────────────────
+# Turn this on once the SSL certificate is active in cPanel (otherwise the
+# site stops loading). It sends http:// and www. visitors to https://utsaaha.in,
+# which keeps search rankings on one address.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off [OR]
+#   RewriteCond %{HTTP_HOST} ^www\. [NC]
+#   RewriteRule ^ https://utsaaha.in%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ─── Never serve project files ───────────────────────────────────────
+# notes/ holds client call transcripts and tools/ the build scripts: they
+# should not be uploaded, but if they are, they answer "not found".
+<IfModule mod_alias.c>
+  RedirectMatch 404 ^/(notes|tools|\.git)(/|$)
+  RedirectMatch 404 \.(md|py|sh)$
+  RedirectMatch 404 ^/assets/img/logo-clean\.png$
+</IfModule>
+
+# ─── Pages renamed or removed on 10 Dec 2026: keep old links working ──
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/artisans/?$ /our-team/
   RedirectMatch 301 ^/our-cause/?$ /our-story/
   RedirectMatch 301 ^/apps/?$ /
 </IfModule>
 
-# Serve fonts, SVG and the manifest with the right types.
+# ─── File types ──────────────────────────────────────────────────────
 AddType font/woff2 .woff2
 AddType image/svg+xml .svg
+AddType image/webp .webp
 AddType application/manifest+json .webmanifest
+AddType text/plain .txt
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .js .svg .txt .xml .webmanifest
 
+# ─── Compression: text files shrink 70-80% on the wire ──────────────
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript application/xml image/svg+xml application/manifest+json application/ld+json
+</IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/manifest+json application/xml text/plain
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/xml image/svg+xml application/manifest+json application/ld+json
 </IfModule>
 
+# ─── Caching ─────────────────────────────────────────────────────────
+# HTML is always re-checked so edits show at once. CSS and JS are linked with
+# ?v=<hash> (tools/build_partials.py), so they can be cached for a year.
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresDefault "access plus 7 days"
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
-  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType application/manifest+json "access plus 7 days"
 </IfModule>
 
 <IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header unset ETag
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+FileETag None

@@ -34,3 +34,7 @@ Photos from Wikimedia Commons, cropped to 4:3 and resized. Each is credited on t
 ## Team photos and illustrations
 
 `team/` holds the client's staff portraits. `story/` holds illustrations cropped from the client's presentation (10 Dec 2026).
+
+## Fonts (`assets/fonts/`)
+
+Cormorant Garamond and Plus Jakarta Sans, from Google Fonts (latin subset, variable weight), SIL Open Font Licence 1.1. Self-hosted so pages load without a connection to Google.

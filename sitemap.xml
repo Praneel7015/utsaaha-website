@@ -1,9 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://utsaaha.in/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://utsaaha.in/collections/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://utsaaha.in/our-team/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://utsaaha.in/our-story/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://utsaaha.in/exhibitions/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://utsaaha.in/contact/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://utsaaha.in/collections/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-02.jpg</image:loc><image:caption>A red geometric kurti from the Utsaaha collection</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-01.jpg</image:loc><image:caption>Women’s blue printed kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/men-01.jpg</image:loc><image:caption>Men’s white printed kurta</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-01.jpg</image:loc><image:caption>Girls’ mustard printed top</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/ajrak.jpg</image:loc><image:caption>Ajrak block-printed cloth in madder red, black and white</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/kalamkari.jpg</image:loc><image:caption>Hand-painted Kalamkari cloth from Srikalahasti with a peacock and lotus vines</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/bandhani.jpg</image:loc><image:caption>Purple Bandhani cloth with patterns of tiny tie-dyed dots</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/indigo.jpg</image:loc><image:caption>Indigo dabu-printed cotton with white resist patterns</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/ilkal.jpg</image:loc><image:caption>The red and white striped pallu of an Ilkal saree</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/prints/paithani.jpg</image:loc><image:caption>Woven motifs on the pallu of a Paithani silk sari</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-09.jpg</image:loc><image:caption>A pale blue printed tunic from Utsaaha</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-03.jpg</image:loc><image:caption>Women’s red motif tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-04.jpg</image:loc><image:caption>Women’s red diamond print kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-05.jpg</image:loc><image:caption>Women’s black ochre motif kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-06.jpg</image:loc><image:caption>Women’s brown sleeveless tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-07.jpg</image:loc><image:caption>Women’s blue print kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-08.jpg</image:loc><image:caption>Women’s orange print kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-10.jpg</image:loc><image:caption>Women’s black embroidered-style tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-11.jpg</image:loc><image:caption>Women’s brown longline outfit</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-12.jpg</image:loc><image:caption>Women’s pink suit with mustard dupatta</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-13.jpg</image:loc><image:caption>Women’s maroon motif kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-14.jpg</image:loc><image:caption>Women’s brown sleeveless tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-15.jpg</image:loc><image:caption>Women’s pale green printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-16.jpg</image:loc><image:caption>Women’s red floral print kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-17.jpg</image:loc><image:caption>Women’s green motif tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-18.jpg</image:loc><image:caption>Women’s ivory motif tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-19.jpg</image:loc><image:caption>Women’s white geometric tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-20.jpg</image:loc><image:caption>Women’s maroon patterned dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-21.jpg</image:loc><image:caption>Women’s red printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-22.jpg</image:loc><image:caption>Women’s maroon circle-print tunic</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-23.jpg</image:loc><image:caption>Women’s mustard geometric kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-24.jpg</image:loc><image:caption>Women’s orange circle-print kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-25.jpg</image:loc><image:caption>Women’s mustard suit with green dupatta</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-26.jpg</image:loc><image:caption>Women’s navy kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-27.jpg</image:loc><image:caption>Women’s blue sleeveless kurti</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-02.jpg</image:loc><image:caption>Girls’ red printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-03.jpg</image:loc><image:caption>Girls’ charcoal printed top</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-04.jpg</image:loc><image:caption>Girls’ navy motif dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-05.jpg</image:loc><image:caption>Girls’ brown motif dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-06.jpg</image:loc><image:caption>Girls’ blue printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-07.jpg</image:loc><image:caption>Girls’ brown floral dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-08.jpg</image:loc><image:caption>Girls’ mustard motif dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-09.jpg</image:loc><image:caption>Girls’ navy printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-10.jpg</image:loc><image:caption>Girls’ red printed dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-11.jpg</image:loc><image:caption>Girls’ brown patterned dress</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-12.jpg</image:loc><image:caption>Girls’ green lehenga set</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-13.jpg</image:loc><image:caption>Girls’ red lehenga set</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-14.jpg</image:loc><image:caption>Girls’ purple lehenga set</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/men-02.jpg</image:loc><image:caption>Men’s rust printed kurta</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://utsaaha.in/contact/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/sankalp-1-million.jpg</image:loc><image:caption>Sankalp Learning banner: 1 million students reached from 2021 to 2026</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://utsaaha.in/exhibitions/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/exhibition.jpg</image:loc><image:caption>Illustration of shoppers browsing block-printed kurtis and bags at an Utsaaha exhibition</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://utsaaha.in/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-13.jpg</image:loc><image:caption>A maroon kurti with large circular block-print motifs from the Utsaaha collection</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-01.jpg</image:loc><image:caption>Blue kurti with a repeating cream motif, styled with pale trousers</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/girls-01.jpg</image:loc><image:caption>Mustard sleeveless top with cream mandala motifs, styled with pale shorts</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/men-01.jpg</image:loc><image:caption>White kurta with a red repeating print, styled with light trousers</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-04.jpg</image:loc><image:caption>A red diamond-print kurti from the Utsaaha collection</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/home-artisans.jpg</image:loc><image:caption>Illustration of home-based women artisans making jewellery and painting at home</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-07.jpg</image:loc><image:caption>A blue printed kurti from Utsaaha</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/products/women-15.jpg</image:loc><image:caption>A pale green printed dress from Utsaaha</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/offer-prints.jpg</image:loc><image:caption>Illustration of a block-printed kurta and dupatta on a wooden stand</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/offer-handmade.jpg</image:loc><image:caption>Illustration of a hand-printed tote bag and pouch</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/offer-corporate.jpg</image:loc><image:caption>Illustration of a corporate gift box with a printed notebook, mug and pouch</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/exhibition.jpg</image:loc><image:caption>Illustration of shoppers browsing block-printed kurtis and bags at an Utsaaha exhibition</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://utsaaha.in/our-story/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/education.jpg</image:loc><image:caption>Illustration of a teacher helping two schoolchildren with their lessons, supported through Sankalp Learning</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/sankalp-1-million.jpg</image:loc><image:caption>Sankalp Learning banner: 1 million students reached from 2021 to 2026, through Foundation, NMMS, SSLC, PUC, KCET and NEET courses</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/dharwad-centre.jpg</image:loc><image:caption>Illustration of women stitching printed fabric at the Utsaaha centre in Dharwad</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/block-printing.jpg</image:loc><image:caption>Illustration of an artisan hand block-printing a traditional design on cotton</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://utsaaha.in/our-team/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/pooja-joshi.jpg</image:loc><image:caption>Portrait of Pooja Joshi, Chief Executive Officer</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/lata-shastri.jpg</image:loc><image:caption>Portrait of Lata Shastri, Program Manager</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/deepa-grampurohit.jpg</image:loc><image:caption>Portrait of Deepa Grampurohit, Program Manager</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/nagaveni-rao.jpg</image:loc><image:caption>Portrait of Nagaveni Rao, Head of Artisans</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/saroja-sambrani.jpg</image:loc><image:caption>Portrait of Saroja Sambrani, Fabric Artisan</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/savitri-bhavikatti.jpg</image:loc><image:caption>Portrait of Savitri Bhavikatti, Fabric Artisan</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/vijayalaxmi-dharmai.jpg</image:loc><image:caption>Portrait of Vijayalaxmi Dharmai, Fabric Artisan</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/vijayalaxmi-lotager.jpg</image:loc><image:caption>Portrait of Vijayalaxmi Lotager, Fabric Artisan</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/story/home-artisans.jpg</image:loc><image:caption>Illustration of home-based women artisans making jewellery and painting at home</image:caption></image:image>
+    <image:image><image:loc>https://utsaaha.in/assets/img/team/veena-bhat.jpg</image:loc><image:caption>Portrait of Veena Bhat, Home-based Artisan</image:caption></image:image>
+  </url>
 </urlset>

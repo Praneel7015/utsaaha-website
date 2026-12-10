@@ -12,18 +12,50 @@
   </script>
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <script src="assets/js/navigation.js" defer></script>
-  <script src="assets/js/footer.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css?v=8f0d7c55" />
+  <script src="assets/js/main.js?v=96606c27" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div id="site-navigation"></div>
+  <!-- partial:header (edit tools/partials/header.html, then run tools/build_partials.py) -->
+<header id="hdr">
+  <nav class="container" aria-label="Main">
+    <a class="logo" href="/" aria-label="Utsaaha Lifestyle home">
+      <picture><source srcset="/assets/img/logo.webp" type="image/webp" /><img class="logo-image" src="/assets/img/logo.png" alt="Utsaaha Lifestyle" width="160" height="49" /></picture>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/" data-page="home">Home</a></li>
+      <li><a href="/collections/" data-page="collections">Collections</a></li>
+      <li><a href="/our-team/" data-page="our-team">Our Team</a></li>
+      <li><a href="/our-story/" data-page="our-story">Our Story</a></li>
+      <li><a href="/exhibitions/" data-page="exhibitions">Exhibitions</a></li>
+      <li><a href="/contact/" data-page="contact">Contact</a></li>
+      <li><a class="nav-cta cta-bob" href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in app <span aria-hidden="true">↗</span></a></li>
+    </ul>
+    <button class="ham" id="hamBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mob-menu" id="mobMenu" aria-label="Mobile menu">
+  <ul>
+    <li><a href="/" data-page="home">Home</a></li>
+    <li><a href="/collections/" data-page="collections">Collections</a></li>
+    <li><a href="/our-team/" data-page="our-team">Our Team</a></li>
+    <li><a href="/our-story/" data-page="our-story">Our Story</a></li>
+    <li><a href="/exhibitions/" data-page="exhibitions">Exhibitions</a></li>
+    <li><a href="/contact/" data-page="contact">Contact</a></li>
+  </ul>
+  <div class="mob-menu-cta">
+    <a class="btn btn-p cta-bob" href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in app <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-s" href="/collections/">Browse collections</a>
+  </div>
+</div>
+<!-- /partial:header -->
 
   <main id="main">
     <section class="nf">
@@ -40,6 +72,95 @@
     </section>
   </main>
 
-  <div id="site-footer"></div>
+  <!-- partial:footer (edit tools/partials/footer.html, then run tools/build_partials.py) -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="logo" href="/" aria-label="Utsaaha Lifestyle home">
+          <span class="footer-logo-surface">
+            <picture><source srcset="/assets/img/logo.webp" type="image/webp" /><img class="logo-image" src="/assets/img/logo.png" alt="Utsaaha Lifestyle" width="160" height="49" loading="lazy" /></picture>
+          </span>
+        </a>
+        <p>Everyday ethnic wear in sustainable cotton and heritage prints, stitched by women we trained, and handmade treasures from women artisans at home. Every purchase helps two children learn.</p>
+        <div class="ft-socials">
+          <a class="soc-btn" href="#" aria-label="Utsaaha on Instagram">
+            <img src="/assets/img/icons/instagram-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+          </a>
+          <a class="soc-btn" href="#" aria-label="Utsaaha on Facebook">
+            <img src="/assets/img/icons/facebook-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+          </a>
+          <a class="soc-btn" href="#" aria-label="Utsaaha on YouTube">
+            <img src="/assets/img/icons/youtube-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+          </a>
+          <a class="soc-btn" href="https://wa.me/919902316289" aria-label="Chat with Utsaaha on WhatsApp" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="16" height="16" loading="lazy" />
+          </a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h2>Explore</h2>
+        <ul class="ft-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/collections/">Collections</a></li>
+          <li><a href="/our-team/">Our Team</a></li>
+          <li><a href="/our-story/">Our Story</a></li>
+          <li><a href="/exhibitions/">Exhibitions</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h2>Shop</h2>
+        <ul class="ft-links">
+          <li><a href="https://play.google.com/store/apps/details?id=com.utsaahalifestyle.customer" target="_blank" rel="noopener noreferrer">Shop in app ↗</a></li>
+          <li><a href="/collections/?category=women#products">Women's Kurtis</a></li>
+          <li><a href="/collections/?category=men#products">Men's Kurtas</a></li>
+          <li><a href="/collections/?category=girls#products">Girls' Wear</a></li>
+          <li><a href="/our-team/#home-artisans">Home Artisan Pieces</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h2>Contact</h2>
+        <ul class="ft-links">
+          <li><a href="mailto:sanmargaha@gmail.com">sanmargaha@gmail.com</a></li>
+          <li><a href="tel:+919902316289">+91 99023 16289</a></li>
+          <li><a href="https://wa.me/919902316289" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>
+          <li>Bengaluru and Dharwad, Karnataka</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-sister">
+      <p>Our sister brand <a href="https://utsaaha.com/" target="_blank" rel="noopener">Utsaaha – The Good Food Lab</a> at utsaaha.com: home-made chutney pudis, papads and more from women home makers.</p>
+    </div>
+
+    <div class="ft-bottom">
+      <p>&copy; <span data-year>2026</span> Utsaaha Lifestyle. All rights reserved.</p>
+      <p>A part of Sankalp.</p>
+      <p class="ft-credit">Made by <a href="https://praneel.sindhole.com/contact" target="_blank" rel="noopener noreferrer">Praneel S</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating call + WhatsApp buttons on every page (as on Vishwanathguruji and astro-site). -->
+<div class="fab" role="group" aria-label="Call or WhatsApp us">
+  <a class="fab-btn fab-call" href="tel:+919902316289" aria-label="Call us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+    <span class="fab-tip" aria-hidden="true">Call us</span>
+  </a>
+  <a class="fab-btn fab-wa" href="https://wa.me/919902316289?text=Hello%20Utsaaha%20Lifestyle%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <span class="fab-ring" aria-hidden="true"></span>
+    <img src="/assets/img/icons/whatsapp-svgrepo-com.svg" alt="" width="28" height="28" />
+    <span class="fab-tip" aria-hidden="true">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+</button>
+<!-- /partial:footer -->
 </body>
 </html>
