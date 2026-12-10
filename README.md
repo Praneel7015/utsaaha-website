@@ -14,7 +14,7 @@ Project brief, call notes and client messages: [`notes/brief.md`](notes/brief.md
 |---|---|
 | `index.html` | Home: hero (maroon motif kurti), top picks per category, facts, brand story, exhibitions, Shop in app |
 | `collections/index.html` | Women / Men / Girls cards filter the product grid on the same page (`?category=`); each product opens the customer app |
-| `our-team/index.html` | Our Team: Management (CEO, Program Manager), Fabric Artisans at the Dharwad centre, Home-based Artisans |
+| `our-team/index.html` | Our Team: CEO, Program Managers (Bengaluru, Dharwad), Fabric Artisans at the Dharwad centre, Home-based Artisans |
 | `our-story/index.html` | Our Story (was Our Cause): fabric and heritage, the women at the unit, two children's education through Sankalp |
 | `exhibitions/index.html` | What to expect, upcoming exhibitions (2–4 a month), past sales gallery (`assets/js/past-sales.js`), host one |
 | `contact/index.html` | Contact details + enquiry form (`?topic=` pre-selects: general, order, app, exhibition, artisan) |
@@ -64,7 +64,7 @@ Everything marked PLACEHOLDER must be replaced before going live. `check_site.py
 - [ ] **Season:** name this season's print or weave in `collections.html`
 - [ ] **Social links:** fill the `#` links in `footer.js` and `sameAs` in the JSON-LD
 - [x] **Sister site:** `GOOD_FOOD_LAB_URL` in `footer.js` is `https://utsaaha.com/` (The Good Food Lab)
-- [ ] **Home-based artisans:** add their cards to `our-team/index.html#home-artisans` once the client sends names and photos
+- [ ] **Home-based artisans:** Veena Bhat is added; add the others as `.member` cards in `our-team/index.html#home-artisans` as the client sends them
 - [ ] **Past sales:** add the 7 exhibitions done so far to `assets/js/past-sales.js` (photos in `assets/img/exhibitions/`)
 - [x] **App:** Android app link is live and wired to collection photos and app CTAs
 - [x] **Logo:** client-provided logo background removed and cleaned logo wired into the shared navigation and footer
