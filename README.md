@@ -57,17 +57,18 @@ python3 tools/check_perf.py       # page-weight budget and image checks
 python3 tools/package_site.py     # all of the above, then dist/utsaaha-site.zip for upload
 ```
 
-## Updating the exhibitions list
+## Updating the exhibitions
 
-The "exhibitions conducted so far" on `/exhibitions/` come from one file, `assets/data/exhibitions.json`. To add one, open it on GitHub, click the pencil, add a line at the top of `"past"` and commit:
+Both lists on `/exhibitions/`, "Where we have been" and "Coming soon", come from one table with the columns `status | venue | city | date | time | details | photo`:
 
-```json
-{ "venue": "Prestige Lakeside", "city": "Bengaluru", "date": "2026-12-20" },
-```
+- `status` is **Done** or **Upcoming** (blank counts as Done). Done rows show in table order, newest at the top; Upcoming rows are sorted by date, and once a row's date has passed it moves to "Where we have been" by itself.
+- Only `venue` is needed for Done. Upcoming rows can leave `venue` and `date` blank ("to be announced").
+- `date` can be `20/12/2026`, `2026-12-20`, `December 2026` or `TBA`. `photo` is an `https://` image link (or a file name in `assets/img/exhibitions/`).
 
-Only `venue` is needed. `date` is YYYY-MM-DD. `photo` is a file name in `assets/img/exhibitions/` without `.jpg`. Keep the commas. The page reads the file every visit, so the change is live as soon as the hosting has the new commit; no rebuild needed (running `tools/build_partials.py` later also writes it into the HTML for search engines).
+**Where the table lives:**
 
-**For instant updates with no GitHub step:** import the template `utsaaha-assets/exhibitions-sheet/utsaaha-exhibitions.xlsx` into Google Sheets (or make a sheet with the columns `venue | city | date | photo`), then File > Share > Publish to web > CSV, and paste that link into `SHEET_CSV_URL` at the top of `assets/js/past-sales.js` (once). After that, whatever is in the sheet shows on the site; the JSON file is the fallback if the sheet can't be reached.
+1. **Google Sheet (live).** Template: `utsaaha-assets/exhibitions-sheet/utsaaha-exhibitions.xlsx` (Exhibitions tab + How to use tab). Import it into Google Sheets, then File > Share > Publish to web > Exhibitions tab > CSV, with automatic republishing on, and put that link in `SHEET_CSV_URL` at the top of `assets/js/past-sales.js`. Edits show on the site within about 5 minutes. Keep the sheet's sharing on Restricted and add editors by email; the published CSV link is read-only.
+2. **`assets/data/exhibitions.json` (saved copy).** Used when no sheet is set or it can't be reached, and written into the HTML by `tools/build_partials.py` so search engines see the lists. Refresh it from the sheet now and then.
 
 ## App QR codes
 

@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=6a175aea" />
 
   <script src="../assets/js/main.js?v=e61f014a" defer></script>
-  <script src="../assets/js/past-sales.js?v=609a7207" defer></script>
+  <script src="../assets/js/past-sales.js?v=03b905ce" defer></script>
 
   <script type="application/ld+json">
   {
@@ -134,47 +134,8 @@
       </div>
     </section>
 
-    <section class="sp band-rose" id="upcoming">
-      <div class="container">
-        <div class="sh rv">
-          <div class="divider" aria-hidden="true"><span></span></div>
-          <div class="tag">Upcoming</div>
-          <h2>Coming soon <em>near you</em></h2>
-          <p>Two to four exhibitions every month at different venues. Dates are announced monthly; message us on WhatsApp to hear first.</p>
-        </div>
-
-        <!-- PLACEHOLDER events: replace with the client's exhibition schedule -->
-        <div class="events">
-          <article class="event rv">
-            <div class="event-date"><div><strong>TBA</strong><span>Nov</span></div></div>
-            <div>
-              <h3>Apartment exhibition</h3>
-              <p>Venue to be announced · Collections and artisan pieces</p>
-            </div>
-            <a class="btn btn-s btn-sm" href="../contact/?topic=exhibition">Get details</a>
-          </article>
-          <article class="event rv">
-            <div class="event-date"><div><strong>TBA</strong><span>Nov</span></div></div>
-            <div>
-              <h3>Apartment exhibition</h3>
-              <p>Venue to be announced · Collections and artisan pieces</p>
-            </div>
-            <a class="btn btn-s btn-sm" href="../contact/?topic=exhibition">Get details</a>
-          </article>
-          <article class="event rv">
-            <div class="event-date"><div><strong>TBA</strong><span>Dec</span></div></div>
-            <div>
-              <h3>Apartment exhibition</h3>
-              <p>Venue to be announced · Collections and artisan pieces</p>
-            </div>
-            <a class="btn btn-s btn-sm" href="../contact/?topic=exhibition">Get details</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Exhibitions conducted so far: edit assets/data/exhibitions.json (see assets/js/past-sales.js). -->
-    <section class="sp deco-l" id="past-sales">
+    <!-- Exhibitions conducted so far: from the exhibitions sheet / assets/data/exhibitions.json (see assets/js/past-sales.js). -->
+    <section class="sp band-rose" id="past-sales">
       <div class="container">
         <div class="sh rv">
           <div class="divider" aria-hidden="true"><span></span></div>
@@ -190,8 +151,28 @@
           <li class="venue"><strong>Brigade Omega</strong><span>Bengaluru</span></li>
           <li class="venue"><strong>Devagiri Emeralds</strong><span>Bengaluru</span></li>
         </ol>
-        <div class="btn-row featured-cta">
-          <a class="btn btn-p" href="../contact/?topic=exhibition">Host one in your apartment</a>
+      </div>
+    </section>
+
+    <section class="sp deco-l" id="upcoming">
+      <div class="container">
+        <div class="sh rv">
+          <div class="divider" aria-hidden="true"><span></span></div>
+          <div class="tag">Upcoming</div>
+          <h2>Coming soon <em>near you</em></h2>
+          <p>Two to four exhibitions every month at different venues. Dates are announced monthly; message us on WhatsApp to hear first.</p>
+        </div>
+
+        <!-- Filled from the exhibitions sheet / assets/data/exhibitions.json (see assets/js/past-sales.js). -->
+        <div class="events" id="upcomingEvents">
+          <article class="event event-empty">
+            <div class="event-date"><div><strong>TBA</strong></div></div>
+            <div>
+              <h3>New dates coming soon</h3>
+              <p>Message us on WhatsApp to hear about the next exhibition first.</p>
+            </div>
+            <a class="btn btn-s btn-sm" href="../contact/?topic=exhibition">Get details</a>
+          </article>
         </div>
       </div>
     </section>
