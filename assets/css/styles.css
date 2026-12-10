@@ -63,7 +63,7 @@ body {
   color: var(--text);
   background-color: var(--ivory);
   background-image: url("../img/tile-light.svg");
-  background-size: 160px 160px;
+  background-size: 140px 140px;
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -420,7 +420,7 @@ section {
     radial-gradient(ellipse 70% 70% at 88% 0%, rgba(176, 24, 106, 0.42), transparent 62%),
     radial-gradient(ellipse 50% 60% at 0% 100%, rgba(122, 22, 49, 0.6), transparent 70%),
     url("../img/tile-dark.svg");
-  background-size: auto, auto, 160px 160px;
+  background-size: auto, auto, 140px 140px;
   color: var(--ivory);
   overflow: clip;
 }
@@ -456,11 +456,11 @@ section {
   opacity: 0.14;
 }
 
-/* Rose band: a lighter alternate background. */
+/* Rose band: a lighter alternate background, with the paisley print. */
 .band-rose {
   background-color: var(--rose-pale);
-  background-image: url("../img/tile-light.svg");
-  background-size: 160px 160px;
+  background-image: url("../img/tile-light-alt.svg");
+  background-size: 140px 140px;
   border-block: 1px solid var(--border);
 }
 
@@ -657,7 +657,7 @@ nav {
   z-index: 1400;
   background-color: var(--ivory);
   background-image: url("../img/tile-light.svg");
-  background-size: 160px 160px;
+  background-size: 140px 140px;
   padding: 28px 24px;
   overflow-y: auto;
   transform: translateX(105%);
@@ -1268,7 +1268,7 @@ nav {
   place-items: center;
   background:
     linear-gradient(135deg, rgba(122, 22, 49, 0.9), rgba(176, 24, 106, 0.76)),
-    url("../img/tile-dark.svg") center / 160px;
+    url("../img/tile-dark.svg") center / 140px;
   color: var(--ivory);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.65rem;
@@ -1708,8 +1708,8 @@ footer {
   background-color: var(--maroon-deep);
   background-image:
     radial-gradient(ellipse 60% 80% at 100% 0%, rgba(176, 24, 106, 0.3), transparent 60%),
-    url("../img/tile-dark.svg");
-  background-size: auto, 160px 160px;
+    url("../img/tile-dark-alt.svg");
+  background-size: auto, 140px 140px;
   color: rgba(253, 247, 240, 0.78);
   border-top: 1px solid rgba(212, 162, 76, 0.3);
   overflow: clip;
