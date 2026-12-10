@@ -1,0 +1,35 @@
+{
+  "_how_to_edit": "One entry per exhibition, newest Done ones at the top. status is Done or Upcoming. Only venue is needed for Done; Upcoming can leave venue and date blank (shown as to be announced). date: 20/12/2026, 2026-12-20 or text such as December 2026. Optional: city, time, details, photo (an https:// image link or a file name in assets/img/exhibitions/ without .jpg). Keep the commas between entries. When a Google Sheet is connected (SHEET_CSV_URL in assets/js/past-sales.js), the sheet is used instead and this file is only the fallback.",
+  "exhibitions": [
+    {
+      "status": "Done",
+      "venue": "Mantri Alpyne",
+      "city": "Bengaluru"
+    },
+    {
+      "status": "Done",
+      "venue": "Sobha Opal",
+      "city": "Bengaluru"
+    },
+    {
+      "status": "Done",
+      "venue": "Zonasha Elegance",
+      "city": "Bengaluru"
+    },
+    {
+      "status": "Done",
+      "venue": "Brigade Millennium",
+      "city": "Bengaluru"
+    },
+    {
+      "status": "Done",
+      "venue": "Brigade Omega",
+      "city": "Bengaluru"
+    },
+    {
+      "status": "Done",
+      "venue": "Devagiri Emeralds",
+      "city": "Bengaluru"
+    }
+  ]
+}
