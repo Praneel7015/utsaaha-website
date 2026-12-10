@@ -26,7 +26,10 @@
  *    the HTML so search engines see the lists without running this script.
  */
 (() => {
-  const SHEET_CSV_URL = "";
+  // The client's "Utsaaha exhibitions" Google Sheet, Exhibitions tab (read-only CSV).
+  // To switch to a "Publish to web" link, paste it here instead.
+  const SHEET_CSV_URL =
+    "https://docs.google.com/spreadsheets/d/11R5lO2ooYPQfqCpdLzLbrNikuyuRukJRRZbKb3yH6E0/gviz/tq?tqx=out:csv&headers=1&sheet=Exhibitions";
 
   const script = document.currentScript;
   const base = new URL("../", script ? script.src : location.href); // the assets/ folder
