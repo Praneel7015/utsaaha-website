@@ -12,10 +12,16 @@ Run from the project root after editing a partial, the CSS or any JS:
 
 In the partials, {{root}} is the path back to the site root ("" or "../"),
 so links work on utsaaha.in, on a GitHub Pages sub-path and from a file.
+
+It also writes data-driven lists into the pages (the exhibitions conducted so
+far, from assets/data/exhibitions.json) so they are in the HTML for crawlers.
 """
 
 import hashlib
+import json
 import re
+from datetime import date
+from html import escape
 import sys
 from pathlib import Path
 
@@ -58,6 +64,38 @@ def fingerprint(text: str) -> str:
     return re.sub(r'(href|src)="([^"?]*assets/(?:css|js)/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', stamp, text)
 
 
+def render_past_exhibitions(prefix: str) -> tuple[str, int]:
+    """The exhibitions list from assets/data/exhibitions.json, as plain HTML.
+    Keep in step with card() in assets/js/past-sales.js."""
+    data = json.loads((ROOT / "assets" / "data" / "exhibitions.json").read_text(encoding="utf-8"))
+    items = []
+    for sale in (s for s in data["past"] if s.get("venue")):
+        meta = [sale.get("city", "")]
+        if sale.get("date"):
+            meta.append(date.fromisoformat(sale["date"]).strftime("%B %Y"))
+        meta_html = " · ".join(escape(m) for m in meta if m)
+        photo = ""
+        if sale.get("photo"):
+            src = f"{prefix}assets/img/exhibitions/{escape(sale['photo'])}"
+            photo = (f'<picture><source srcset="{src}.webp" type="image/webp" /><img src="{src}.jpg" '
+                     f'alt="Utsaaha exhibition at {escape(sale["venue"])}" width="1200" height="900" loading="lazy" /></picture>')
+        items.append(f'<li class="venue{" has-photo" if photo else ""}">{photo}<strong>{escape(sale["venue"])}</strong>'
+                     + (f"<span>{meta_html}</span>" if meta_html else "") + "</li>")
+    return "\n".join(f"          {i}" for i in items), len(items)
+
+
+def bake_data(text: str, page: Path) -> str:
+    """Write data-driven blocks into the page so crawlers see them without JS."""
+    if 'id="pastSales"' not in text:
+        return text
+    items, count = render_past_exhibitions(root_prefix(page))
+    text = re.sub(r'(<ol class="venue-list" id="pastSales">).*?(</ol>)',
+                  lambda m: f"{m.group(1)}\n{items}\n        {m.group(2)}", text, flags=re.S)
+    text = re.sub(r"(<span data-sale-count>)[^<]*(</span>)", rf"\g<1>{count}\g<2>", text)
+    text = re.sub(r'(<section [^>]*id="past-sales")( hidden)?', lambda m: m.group(1) + ("" if count else " hidden"), text)
+    return text
+
+
 def build(page: Path) -> str:
     text = page.read_text(encoding="utf-8")
     match = re.search(r'<body[^>]*data-page="([^"]*)"', text)
@@ -69,7 +107,7 @@ def build(page: Path) -> str:
             text = pattern.sub(lambda _: block, text)
         elif mount in text:
             text = text.replace(mount, block)
-    return fingerprint(text)
+    return fingerprint(bake_data(text, page))
 
 
 def main() -> int:

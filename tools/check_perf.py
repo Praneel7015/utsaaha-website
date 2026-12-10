@@ -54,6 +54,8 @@ def main() -> int:
         for m in re.finditer(r"(?:<picture>(.*?)</picture>|(<img [^>]*>))", html, re.S):
             block = m.group(0)
             img = re.search(r"<img [^>]*>", block).group(0)
+            if not re.search(r'\ssrc="', img):
+                continue  # filled in by script, e.g. the gallery lightbox
             if 'width="' not in img or 'height="' not in img:
                 warnings.append(f"{name}: image without width/height (layout will jump): {img[:90]}")
             src = re.search(r'src="([^"]+)"', img).group(1)

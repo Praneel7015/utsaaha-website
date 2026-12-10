@@ -1,47 +1,96 @@
 /*
- * Past exhibitions / sales shown on /exhibitions/.
+ * Exhibitions conducted so far, on /exhibitions/.
  *
- * To add a sale: put its photo in assets/img/exhibitions/ (a .jpg, about
- * 1200px wide; a .webp with the same name is used when present) and add one
- * entry to the top of PAST_SALES. The section stays hidden while the list is empty.
+ * The list lives in ONE place. Pick one:
  *
- *   {
- *     venue: "Prestige Shantiniketan",        // apartment or venue name
- *     area: "Whitefield, Bengaluru",          // optional
- *     date: "2026-11-16",                     // YYYY-MM-DD
- *     photo: "2026-11-prestige-shantiniketan", // file name without extension
- *     alt: "Shoppers at the Utsaaha stall at Prestige Shantiniketan",
- *   },
+ * 1. assets/data/exhibitions.json (default). Edit it on GitHub (pencil icon),
+ *    add a line at the top of "past", commit. The site shows it once the
+ *    hosting has pulled the change.
+ *
+ * 2. A Google Sheet, for instant updates with no upload at all. Make a sheet
+ *    with the columns  venue | city | date | photo  (date as YYYY-MM-DD,
+ *    photo optional), then File > Share > Publish to web > CSV, and paste
+ *    that link below. Every visitor then gets the sheet's current rows; the
+ *    JSON file is used only if the sheet cannot be reached.
+ *
+ * A photo is a file name in assets/img/exhibitions/ without the extension
+ * (a .jpg about 1200px wide; a .webp with the same name is used if present).
+ * The HTML also carries a copy of the list, written by tools/build_partials.py,
+ * so search engines see it and it shows even before this script runs.
  */
 (() => {
-  const PAST_SALES = [];
+  const SHEET_CSV_URL = "";
 
-  const siteRoot = location.hostname === "praneel7015.github.io" ? "/utsaaha-website" : "";
-  const formatDate = (iso) =>
-    new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  const script = document.currentScript;
+  const base = new URL("../", script ? script.src : location.href); // the assets/ folder
+  const jsonUrl = new URL("data/exhibitions.json", base);
+  const photoUrl = (name) => new URL(`img/exhibitions/${encodeURIComponent(name)}`, base).href;
+
   const esc = (text = "") =>
     String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const formatDate = (iso) => {
+    const d = new Date(`${iso}T00:00:00`);
+    return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+  };
 
-  const render = () => {
+  // Keep in step with render_past_exhibitions() in tools/build_partials.py.
+  const card = (sale) => {
+    const meta = [sale.city, sale.date && formatDate(sale.date)].filter(Boolean).map(esc).join(" · ");
+    const photo = sale.photo
+      ? `<picture><source srcset="${photoUrl(sale.photo)}.webp" type="image/webp" /><img src="${photoUrl(sale.photo)}.jpg" alt="Utsaaha exhibition at ${esc(sale.venue)}" width="1200" height="900" loading="lazy" /></picture>`
+      : "";
+    return `<li class="venue${photo ? " has-photo" : ""}">${photo}<strong>${esc(sale.venue)}</strong>${meta ? `<span>${meta}</span>` : ""}</li>`;
+  };
+
+  const parseCsv = (text) => {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    const [head = [], ...body] = rows;
+    const keys = head.map((h) => h.trim().toLowerCase());
+    return body
+      .map((cells) => Object.fromEntries(keys.map((k, i) => [k, (cells[i] || "").trim()])))
+      .filter((r) => r.venue);
+  };
+
+  const load = async () => {
+    if (SHEET_CSV_URL) {
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (res.ok) return parseCsv(await res.text());
+      } catch { /* fall back to the JSON file */ }
+    }
+    const res = await fetch(jsonUrl, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`exhibitions.json: ${res.status}`);
+    return (await res.json()).past.filter((r) => r && r.venue);
+  };
+
+  const render = async () => {
     const section = document.querySelector("#past-sales");
-    const grid = document.querySelector("#pastSales");
-    if (!section || !grid || !PAST_SALES.length) return;
-
-    grid.innerHTML = PAST_SALES.map((sale) => {
-      const src = `${siteRoot}/assets/img/exhibitions/${esc(sale.photo)}`;
-      return `
-        <figure class="sale-card">
-          <picture><source srcset="${src}.webp" type="image/webp" /><img src="${src}.jpg" alt="${esc(sale.alt || `Utsaaha exhibition at ${sale.venue}`)}" width="1200" height="900" loading="lazy" /></picture>
-          <figcaption>
-            <strong>${esc(sale.venue)}</strong>
-            <span>${[sale.area, sale.date && formatDate(sale.date)].filter(Boolean).map(esc).join(" · ")}</span>
-          </figcaption>
-        </figure>`;
-    }).join("");
-
-    const count = section.querySelector("[data-sale-count]");
-    if (count) count.textContent = String(PAST_SALES.length);
-    section.hidden = false;
+    const list = document.querySelector("#pastSales");
+    if (!section || !list) return;
+    let sales;
+    try {
+      sales = await load();
+    } catch {
+      return; // keep the copy already in the HTML
+    }
+    list.innerHTML = sales.map(card).join("");
+    section.querySelectorAll("[data-sale-count]").forEach((el) => (el.textContent = String(sales.length)));
+    section.hidden = !sales.length;
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);

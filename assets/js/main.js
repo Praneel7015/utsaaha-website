@@ -208,6 +208,90 @@
     });
   };
 
+  /* FAQ: open and close each answer with a smooth height animation.
+     Without JS (or with reduced motion) <details> still works, just instantly. */
+  const initFaq = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const summary = item.querySelector("summary");
+      const body = item.querySelector(".faq-a");
+      if (!summary || !body || !body.animate) return;
+      let anim = null;
+
+      summary.addEventListener("click", (event) => {
+        if (reduce.matches) return;
+        event.preventDefault();
+        // A closed <details> can still report its answer's full height, so start from 0.
+        const from = item.open ? body.getBoundingClientRect().height : 0;
+        anim?.cancel();
+        const opening = !item.open || item.classList.contains("closing");
+        item.classList.toggle("closing", !opening);
+        if (opening) {
+          item.open = true;
+          const to = body.scrollHeight;
+          anim = body.animate(
+            [{ height: `${from}px`, opacity: from ? 1 : 0 }, { height: `${to}px`, opacity: 1 }],
+            { duration: 340, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+          );
+        } else {
+          anim = body.animate(
+            [{ height: `${from}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+            { duration: 260, easing: "cubic-bezier(0.4, 0, 0.6, 1)" }
+          );
+          anim.onfinish = () => {
+            item.open = false;
+            item.classList.remove("closing");
+          };
+        }
+      });
+    });
+  };
+
+  /* Gallery lightbox: links marked data-lightbox open in a <dialog> with
+     previous/next (buttons, arrow keys, swipe). Without JS they open the image. */
+  const initLightbox = () => {
+    const dialog = document.querySelector(".lightbox");
+    const links = [...document.querySelectorAll("a[data-lightbox]")];
+    if (!dialog || !links.length || !dialog.showModal) return;
+    const img = dialog.querySelector("img");
+    const caption = dialog.querySelector("figcaption");
+    let index = 0;
+
+    const show = (i) => {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      img.src = link.href;
+      img.alt = link.querySelector("img")?.alt || "";
+      caption.textContent = link.dataset.caption || "";
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+      })
+    );
+    dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+    dialog.querySelector(".prev").addEventListener("click", () => show(index - 1));
+    dialog.querySelector(".next").addEventListener("click", () => show(index + 1));
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close(); // backdrop
+    });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") show(index - 1);
+      if (event.key === "ArrowRight") show(index + 1);
+    });
+    let startX = null;
+    dialog.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+    dialog.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  };
+
   document.documentElement.classList.remove("no-js");
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -219,5 +303,7 @@
     initContactForm();
     initToTop();
     initDynamicYear();
+    initFaq();
+    initLightbox();
   });
 })();

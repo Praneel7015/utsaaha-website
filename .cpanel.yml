@@ -1,0 +1,13 @@
+# cPanel "Git Version Control" deployment (GoDaddy, BigRock and other cPanel hosts).
+# After "Update from Remote", press "Deploy HEAD Commit": these tasks copy ONLY the
+# website into public_html. notes/ (client transcripts), tools/ and README files
+# stay out of the public folder. Nothing in public_html is deleted.
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f .htaccess 404.html index.html robots.txt sitemap.xml llms.txt site.webmanifest favicon.ico favicon.svg apple-touch-icon.png $DEPLOYPATH
+    - /bin/cp -Rf assets collections contact exhibitions our-story our-team $DEPLOYPATH
+    - /bin/rm -f $DEPLOYPATH/assets/img/logo-clean.png $DEPLOYPATH/assets/img/CREDITS.md $DEPLOYPATH/assets/img/products/PHOTO-SOURCES.md
+    - /bin/rm -rf $DEPLOYPATH/assets/img/placeholders

@@ -1,0 +1,11 @@
+{
+  "_how_to_edit": "Add a new exhibition at the top of the list. Only venue is required. date is YYYY-MM-DD. photo is a file name in assets/img/exhibitions/ without .jpg. Keep the commas between entries.",
+  "past": [
+    { "venue": "Mantri Alpyne", "city": "Bengaluru" },
+    { "venue": "Sobha Opal", "city": "Bengaluru" },
+    { "venue": "Zonasha Elegance", "city": "Bengaluru" },
+    { "venue": "Brigade Millennium", "city": "Bengaluru" },
+    { "venue": "Brigade Omega", "city": "Bengaluru" },
+    { "venue": "Devagiri Emeralds", "city": "Bengaluru" }
+  ]
+}

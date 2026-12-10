@@ -131,7 +131,9 @@ def main():
                 errors.append(f"{name}: invalid JSON-LD ({exc})")
 
         for img in p.imgs:
-            src = img.get("src", "?")
+            if "src" not in img:
+                continue  # filled in by script, e.g. the gallery lightbox
+            src = img["src"]
             if "alt" not in img:
                 errors.append(f"{name}: <img src={src}> has no alt attribute")
             if not (img.get("width") and img.get("height")):

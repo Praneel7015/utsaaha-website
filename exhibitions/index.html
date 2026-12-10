@@ -28,10 +28,10 @@
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/Samarkhan.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=8f0d7c55" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6a175aea" />
 
-  <script src="../assets/js/main.js?v=96606c27" defer></script>
-  <script src="../assets/js/past-sales.js?v=c591e063" defer></script>
+  <script src="../assets/js/main.js?v=e61f014a" defer></script>
+  <script src="../assets/js/past-sales.js?v=8b034bcb" defer></script>
 
   <script type="application/ld+json">
   {
@@ -173,16 +173,26 @@
       </div>
     </section>
 
-    <!-- Past exhibitions: filled from assets/js/past-sales.js; hidden until it has entries. -->
-    <section class="sp deco-l" id="past-sales" hidden>
+    <!-- Exhibitions conducted so far: edit assets/data/exhibitions.json (see assets/js/past-sales.js). -->
+    <section class="sp deco-l" id="past-sales">
       <div class="container">
         <div class="sh rv">
           <div class="divider" aria-hidden="true"><span></span></div>
           <div class="tag">Where we have been</div>
-          <h2><span data-sale-count></span> exhibitions <em>and counting</em></h2>
-          <p>Thank you to every apartment community and venue that has welcomed Utsaaha Lifestyle.</p>
+          <h2><span data-sale-count>6</span> exhibitions <em>and counting</em></h2>
+          <p>Thank you to every apartment community that has welcomed Utsaaha Lifestyle. Want your community on this list?</p>
         </div>
-        <div class="sale-grid" id="pastSales"></div>
+        <ol class="venue-list" id="pastSales">
+          <li class="venue"><strong>Mantri Alpyne</strong><span>Bengaluru</span></li>
+          <li class="venue"><strong>Sobha Opal</strong><span>Bengaluru</span></li>
+          <li class="venue"><strong>Zonasha Elegance</strong><span>Bengaluru</span></li>
+          <li class="venue"><strong>Brigade Millennium</strong><span>Bengaluru</span></li>
+          <li class="venue"><strong>Brigade Omega</strong><span>Bengaluru</span></li>
+          <li class="venue"><strong>Devagiri Emeralds</strong><span>Bengaluru</span></li>
+        </ol>
+        <div class="btn-row featured-cta">
+          <a class="btn btn-p" href="../contact/?topic=exhibition">Host one in your apartment</a>
+        </div>
       </div>
     </section>
 
