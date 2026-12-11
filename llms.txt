@@ -17,7 +17,7 @@
 - For women artisans: the Utsaaha seller app lets them register, upload and sell their work: https://play.google.com/store/apps/details?id=com.utsaahalifestyle.seller
 - Team: Pooja Joshi (CEO); Lata Shastri (Program Manager, Bengaluru); Deepa Grampurohit (Program Manager, Dharwad); Nagaveni Rao (Head of Artisans) and the fabric artisans at the Dharwad centre.
 - Contact: sanmargaha@gmail.com, +91 99023 16289 (phone and WhatsApp)
-- Sister brand: Utsaaha – The Good Food Lab (https://utsaaha.com), home-made foods from women home cooks.
+- Sister brand: Utsaaha – The Good Food Lab (https://utsaaha.com), home-made papads, pickles, chutneys, health mixes and dosa and idli mixes from women home cooks. Both brands are run by Sanmarga Ventures Private Limited.
 
 ## Pages
 
@@ -31,3 +31,4 @@
 ## Optional
 
 - [Sitemap](https://utsaaha.in/sitemap.xml)
+- [Utsaaha – The Good Food Lab](https://utsaaha.com/llms.txt)
