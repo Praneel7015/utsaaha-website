@@ -20,7 +20,7 @@ Both are single-colour artwork used as CSS masks (`mask: url(...)`), so the colo
 
 ## Heritage print swatches (`prints/`)
 
-Artwork supplied by Utsaaha (December 2026): Indigo, Sambalpuri, Paithani, Warli, Bandhani, Bagru and Ikkat. Cropped inside the border to 4:3 and resized to 800x600. The full-size originals are kept outside the repo in `utsaaha-assets/prints-2026-12/`.
+Artwork supplied by Utsaaha (December 2026): Indigo, Sambalpuri, Paithani, Warli, Bandhani, Bagru, Ikkat, Guledgud and Ilkal. Cropped inside the border to 4:3 and resized to 800x600. The full-size originals are kept outside the repo in `utsaaha-assets/prints-2026-12/`.
 
 ## Team photos and illustrations
 
