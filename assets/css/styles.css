@@ -1493,10 +1493,29 @@ nav {
   font-size: 0.94rem;
 }
 
+/* Seven prints: four then three on wide screens, three per row on tablets,
+   with a short last row centred. */
 .heritage {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+
+.heritage > .pillar {
+  flex: 0 1 calc((100% - 60px) / 4);
+}
+
+@media (max-width: 1100px) {
+  .heritage > .pillar {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 920px) {
+  .heritage > .pillar {
+    flex-basis: 100%;
+  }
 }
 
 .heritage .pillar .p-cat {

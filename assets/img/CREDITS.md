@@ -20,16 +20,7 @@ Both are single-colour artwork used as CSS masks (`mask: url(...)`), so the colo
 
 ## Heritage print swatches (`prints/`)
 
-Photos from Wikimedia Commons, cropped to 4:3 and resized. Each is credited on the Collections page under its swatch. The CC BY-SA crops are shared under the same licence.
-
-| File | Source | Author | Licence |
-|---|---|---|---|
-| `ajrak.jpg` | https://commons.wikimedia.org/wiki/File:Ajrak_Chadar.jpg | Abdulwahabkath | CC BY-SA 4.0 |
-| `kalamkari.jpg` | https://commons.wikimedia.org/wiki/File:KALAMKARI_HAND_PAINTED_CLOTH_SRIKALAHASTI_AP_-_panoramio.jpg | Rajaraman Sundaram | CC BY 3.0 |
-| `bandhani.jpg` | https://commons.wikimedia.org/wiki/File:Bandhani_print_open.JPG | Mandayamr | Public domain |
-| `indigo.jpg` | https://commons.wikimedia.org/wiki/File:Dabu_Printed_Fabric.jpg | Aayushimundada | CC BY-SA 4.0 |
-| `ilkal.jpg` | https://commons.wikimedia.org/wiki/File:Ilkal_saree.jpg | T B Dinesh | CC0 |
-| `paithani.jpg` | https://commons.wikimedia.org/wiki/File:Paithani_Bridal_Sari_LACMA_M.75.4.23_(2_of_2).jpg | LACMA | Public domain |
+Artwork supplied by Utsaaha (December 2026): Indigo, Sambalpuri, Paithani, Warli, Bandhani, Bagru and Ikkat. Cropped inside the border to 4:3 and resized to 800x600. The full-size originals are kept outside the repo in `utsaaha-assets/prints-2026-12/`.
 
 ## Team photos and illustrations
 
