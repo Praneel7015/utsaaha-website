@@ -199,9 +199,10 @@ def scatter_tile(color, opacity, mix, seed):
     )
 
 
-# Plain sections lean on round motifs; rose bands and the footer on butas and lozenges.
-MIX_A = [roundel, ajrak_star, buta, bandhani, roundel, lozenge]
-MIX_B = [buta, lozenge, bandhani, buta, ajrak_star, roundel]
+# The paisley (buta) was taken out at the client's request (Dec 2026); the
+# function stays in case they want it back.
+MIX_A = [roundel, ajrak_star, bandhani, roundel, lozenge, ajrak_star]
+MIX_B = [lozenge, bandhani, ajrak_star, roundel, lozenge, bandhani]
 
 
 def logo_mark_svg():
