@@ -35,5 +35,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      # GitHub sometimes takes a few seconds to list a fresh artifact; without
+      # this pause deploy-pages can fail with "No artifacts named github-pages".
+      - name: Wait for the artifact to be listed
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v5
