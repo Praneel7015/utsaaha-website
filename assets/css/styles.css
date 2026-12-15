@@ -41,8 +41,8 @@
 
 /*
  * Design tokens. Maroon carries the brand (header, dark bands, primary
- * buttons); magenta is the accent (emphasis, secondary actions); gold is kept
- * for mandala line-work on dark bands only.
+ * buttons). Magenta highlights emphasis and secondary actions. Gold marks
+ * the current page and the mandala line-work on dark bands.
  */
 :root {
   --maroon: #7a1631;
@@ -634,8 +634,12 @@ nav {
 
 .nav-links a:hover,
 .nav-links a.active {
-  background: rgba(176, 24, 106, 0.08);
   color: var(--magenta-dark);
+}
+
+.nav-links a.active:not(.nav-cta) {
+  box-shadow: inset 0 -2px 0 var(--gold);
+  border-radius: 0;
 }
 
 .nav-links a.nav-cta {
